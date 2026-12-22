@@ -75,6 +75,263 @@
   .bola { display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; background: #f2f2f2; color: #444; border: 1px solid #ddd; font-size: 11.5px; font-weight: bold; }
   .bola.ok { background: #209869; color: #fff; border-color: #1B5E20; }
   .footer { text-align: center; font-size: 11px; color: #888; margin-top: 12px; }
+
+
+  .btn-abrir-natal-rodape {
+    width: 100%;
+    margin-top: 16px;
+    padding: 15px 14px;
+    background: #ffffff;
+    color: #1b5e20;
+    border: 2.5px solid #209869;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(32, 152, 105, 0.22), 0 0 0 0 rgba(255, 193, 7, 0.55);
+    animation: brilhoBotaoBranco 2.4s ease-in-out infinite;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-abrir-natal-rodape::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 213, 79, 0.55), rgba(255, 255, 255, 0.8), transparent);
+    transform: skewX(-22deg);
+    animation: varreduraBrilho 3.2s ease-in-out infinite;
+  }
+  .btn-abrir-natal-rodape:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(32, 152, 105, 0.34), 0 0 18px rgba(255, 213, 79, 0.55);
+  }
+  @keyframes brilhoBotaoBranco {
+    0%, 100% { box-shadow: 0 6px 20px rgba(32, 152, 105, 0.22), 0 0 0 0 rgba(255, 213, 79, 0.5); }
+    50% { box-shadow: 0 8px 26px rgba(32, 152, 105, 0.35), 0 0 18px 4px rgba(255, 213, 79, 0.65); }
+  }
+  @keyframes varreduraBrilho {
+    0% { left: -75%; }
+    55%, 100% { left: 135%; }
+  }
+  .footer-natal-wrap { display: none; margin-top: 12px; background: radial-gradient(circle at 50% 0%, rgba(255, 213, 79, 0.22) 0%, transparent 48%), repeating-linear-gradient(135deg, rgba(198, 40, 40, 0.14) 0px, rgba(198, 40, 40, 0.14) 18px, rgba(27, 94, 32, 0.16) 18px, rgba(27, 94, 32, 0.16) 36px), linear-gradient(180deg, #0d3b24 0%, #061b12 68%, #030e09 100%); border: 2.5px solid #ffd54f; border-radius: 16px; padding: 16px 12px 20px; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 0 24px rgba(255, 213, 79, 0.14); position: relative; overflow: hidden; }
+  .footer-natal-wrap.aberto { display: block; }
+  #footerFireworksCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .footer-natal-content { position: relative; z-index: 2; }
+  .footer-natal-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .footer-natal-title {
+    margin: 0;
+    font-size: 18px;
+    color: #ffe082;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.65);
+  }
+  .footer-natal-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .footer-natal-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid #ffd54f;
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .footer-natal-garland {
+    display: flex;
+    justify-content: space-around;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 0 6px rgba(255, 224, 130, 0.8));
+  }
+  .footer-natal-hint {
+    text-align: center;
+    font-size: 12.5px;
+    color: #c8e6c9;
+    margin: 0 0 10px 0;
+  }
+  .tree-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 4px 12px;
+  }
+  .tree-star {
+    font-size: 36px;
+    line-height: 1;
+    filter: drop-shadow(0 0 12px #ffd54f);
+    margin-bottom: 2px;
+    animation: twinkle 2.2s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.6; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+  .tree-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .ornament-btn {
+    border: 1.5px solid rgba(255, 224, 130, 0.88);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    transition: transform 0.14s ease;
+    white-space: nowrap;
+  }
+  .ornament-btn:hover { transform: scale(1.08); }
+  .tree-trunk {
+    width: 78px;
+    height: 32px;
+    background: linear-gradient(90deg, #4e342e, #795548, #4e342e);
+    border-radius: 0 0 10px 10px;
+    border: 1.5px solid #3e2723;
+    margin-top: 2px;
+  }
+  .presepio-arco-wrap {
+    margin: 6px auto 12px;
+    max-width: 600px;
+    background: radial-gradient(circle at 50% 35%, rgba(255, 213, 79, 0.24) 0%, rgba(33, 19, 10, 0.95) 75%);
+    border: 2px solid rgba(255, 213, 79, 0.8);
+    border-radius: 150px 150px 18px 18px;
+    padding: 18px 14px 14px;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.55), inset 0 0 28px rgba(255, 193, 7, 0.2);
+  }
+  .presepio-arco-topo {
+    text-align: center;
+    font-size: 12px;
+    color: #ffe082;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .presepio-arco-palco {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .vela-acesa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 28px;
+  }
+  .vela-acesa .chama {
+    width: 10px;
+    height: 17px;
+    background: radial-gradient(circle at 50% 72%, #fffde7 22%, #ffb300 62%, #ff5722 100%);
+    border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+    box-shadow: 0 0 12px #ffd54f, 0 0 22px rgba(255, 160, 0, 0.9);
+    animation: chamaViva 1.2s ease-in-out infinite alternate;
+  }
+  .vela-acesa:nth-child(even) .chama { animation-delay: 0.45s; }
+  .vela-acesa .cera {
+    width: 11px;
+    height: 26px;
+    background: linear-gradient(90deg, #fff8e1, #ffe082, #d4a34a);
+    border-radius: 3px 3px 2px 2px;
+    border: 1px solid #b5832d;
+  }
+  @keyframes chamaViva {
+    0% { transform: scale(0.92, 1.05) rotate(-2deg); opacity: 0.88; }
+    50% { transform: scale(1.08, 0.95) rotate(2deg); opacity: 1; }
+    100% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 0.94; }
+  }
+  .presepio-arco-figuras {
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    background: rgba(62, 39, 35, 0.72);
+    border: 1px solid rgba(255, 224, 130, 0.45);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 25px;
+    line-height: 1;
+    box-shadow: inset 0 0 18px rgba(255, 213, 79, 0.25);
+  }
+  .presepio-arco-legenda {
+    text-align: center;
+    margin-top: 9px;
+    font-size: 12px;
+    color: #ffe082;
+  }
+  .msg-card-footer {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, calc(-100% - 10px));
+    width: min(92vw, 440px);
+    z-index: 50;
+    margin-top: 0;
+    background: rgba(255, 255, 255, 0.99);
+    color: #1b2e23;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 2px solid #ffd54f;
+    border-left: 6px solid #c62828;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    display: none;
+  }
+  .msg-card-footer.visible { display: block; }
+  .msg-card-footer h4 { margin: 0 0 6px 0; color: #b71c1c; font-size: 17px; }
+  .msg-card-footer p { margin: 0 0 10px 0; font-size: 14px; line-height: 1.5; }
+  .btn-significado {
+    background: #1b5e20;
+    color: #fff;
+    border: 1.5px solid #a5d6a7;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .msg-meaning-box {
+    display: none;
+    margin-top: 10px;
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    color: #1b5e20;
+  }
+  .msg-meaning-box.visible { display: block; }
+  @media (max-width: 560px) {
+    .btn-abrir-natal-rodape { font-size: 14px; padding: 13px 10px; }
+    .ornament-btn { padding: 4px 7px; font-size: 10.5px; }
+    .presepio-arco-figuras { font-size: 21px; padding: 6px 10px; gap: 5px; }
+    .vela-acesa .cera { height: 22px; width: 9px; }
+  }
+
 </style></head><body><div class="box">
   <h2>Conferidor Mega-Sena<br><span class="conc-sub">Concurso: 3100</span></h2>
   <div class="sub">Toque nos 6 numeros sorteados (<span id="qtd">0</span>/6) ou cole abaixo</div>
@@ -91,6 +348,48 @@
   </table>
   <div class="sec-title">2. Conferencia dos Jogos</div>
   <div id="lista"></div>
+  <button type="button" class="btn-abrir-natal-rodape" id="btnAbrirNatalRodape" onclick="abrirArvoreRodape()">
+    <span>✨</span><span>Leia Aqui Sua Mensagem de Natal</span><span>🎄</span>
+  </button>
+  <div class="footer-natal-wrap" id="rodapeNatal" style="display:none;">
+    <canvas id="footerFireworksCanvas"></canvas>
+    <div class="footer-natal-content">
+      <div class="footer-natal-top">
+        <h3 class="footer-natal-title">🎄 Árvore de Natal &amp; Mensagens Individuais</h3>
+        <div class="footer-natal-controls">
+          <button type="button" class="footer-natal-btn" id="btnMusicaRodape" onclick="alternarMusicaRodape()">🎵 Noite Feliz (1 min)</button>
+          <button type="button" class="footer-natal-btn" onclick="fecharArvoreRodape()">✕ Ocultar</button>
+        </div>
+      </div>
+      <div class="footer-natal-garland" aria-hidden="true">✨ 🔴 🟢 ✨ 🟡 🔴 🟢 ✨</div>
+      <p class="footer-natal-hint">Toque em um nome na árvore para ler sua mensagem personalizada e, se quiser, clique em <strong>Significado do Seu Nome</strong>.</p>
+      <div class="tree-wrapper" id="arvoreRodapeContainer"></div>
+      <div class="presepio-arco-wrap" aria-label="Presépio em arco iluminado por velinhas acesas">
+        <div class="presepio-arco-topo">✦ GRUTA DE BELÉM ✦</div>
+        <div class="presepio-arco-palco">
+          <div class="vela-acesa" aria-hidden="true"><div class="chama"></div><div class="cera"></div></div>
+          <div class="vela-acesa" aria-hidden="true"><div class="chama"></div><div class="cera"></div></div>
+          <div class="presepio-arco-figuras">
+            <span title="José">🧔🏽‍♂️</span>
+            <span title="Maria">👩🏽</span>
+            <span title="Menino Jesus">👶🏼✨</span>
+            <span title="Anjo">👼🏼</span>
+            <span title="Estrela de Belém">🌟</span>
+            <span title="Reis Magos e Ovelha">🐪🐑</span>
+          </div>
+          <div class="vela-acesa" aria-hidden="true"><div class="chama"></div><div class="cera"></div></div>
+          <div class="vela-acesa" aria-hidden="true"><div class="chama"></div><div class="cera"></div></div>
+        </div>
+        <div class="presepio-arco-legenda">🕯️ Velinhas acesas aos pés da árvore — que a luz de Belém abençoe cada família 🕯️</div>
+      </div>
+      <div class="msg-card-footer" id="cardMensagemRodape"><button type="button" onclick="fecharCardMensagemRodape()" style="float:right;background:none;border:none;font-size:16px;font-weight:bold;color:#b71c1c;cursor:pointer;padding:0 4px;" title="Fechar">✕</button>
+        <h4 id="tituloMsgRodape"></h4>
+        <p id="textoMsgRodape"></p>
+        <button type="button" class="btn-significado" id="btnSignificadoNome" onclick="toggleSignificadoNome()">Significado do Seu Nome</button>
+        <div class="msg-meaning-box" id="boxSignificadoNome"></div>
+      </div>
+    </div>
+  </div>
   <div class="footer">Gerado em 22/12/2026 11:08 | Julio</div>
 </div><script>
 const modalidade = "Mega-Sena";
@@ -263,4 +562,343 @@ function copiarResumo() {
   txt += nl + "Gerado por: Julio";
   if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function() { alert("Resumo copiado!"); }).catch(function() { prompt("Copie:", txt); }); else prompt("Copie:", txt);
 }
-draw();</script></body></html>
+
+const mensagensIndividuaisRodape = [
+  { nome: "Abílio", msg: "Abílio, que o Natal traga serenidade para o seu caminho e que o Concurso 3100 coroe sua confiança com uma virada inesquecível.", sig: "De origem latina, significa 'hábil', 'capaz' ou 'que sabe fazer'." },
+  { nome: "Adriana", msg: "Adriana, desejo dias luminosos, saúde plena e muitas alegrias compartilhadas — e que a sorte abrace suas cotas na Virada.", sig: "Do latim Hadrianus, remete a quem vem de Ádria ou à imensidão do mar." },
+  { nome: "Alaide", msg: "Alaide, que a paz desta noite abrace a sua casa e que o Ano Novo abra portas de prosperidade e boas surpresas.", sig: "Variante de Adelaide, de origem germânica, significa 'de nobre linhagem'." },
+  { nome: "Alex", msg: "Alex, obrigado por somar no bolão! Que 2027 seja de conquistas firmes e muita luz para você e os seus.", sig: "Abreviação de Alexandre, do grego, significa 'defensor da humanidade'." },
+  { nome: "Alexandre Dias", msg: "Alexandre Dias, que nunca faltem motivos para sorrir, saúde em abundância e um fechamento de ano com chave de ouro.", sig: "Alexandre significa 'protetor da humanidade'; Dias é patronímico tradicional." },
+  { nome: "Alexandre Ferreira", msg: "Alexandre Ferreira, com 02 cotas na disputa, que a energia das festas multiplique suas bênçãos e traga ótimas notícias.", sig: "Alexandre significa 'defensor dos homens'; Ferreira remete à força do ferro." },
+  { nome: "Ana Cristina", msg: "Ana Cristina, que o espírito natalino renove suas forças e encha seu lar de harmonia e esperança.", sig: "Combinação de Ana ('cheia de graça') com Cristina ('consagrada a Cristo')." },
+  { nome: "Ana Paula", msg: "Ana Paula, desejo um Natal acolhedor e um 2027 próspero, leve e cheio de realizações.", sig: "União de Ana ('graciosa') com Paula ('pequena', 'humilde' no latim)." },
+  { nome: "André", msg: "André, que sua coragem siga guiando bons projetos e que a virada traga prosperidade em dobro.", sig: "Do grego Andreas, significa 'viril', 'forte' e 'corajoso'." },
+  { nome: "Andrea", msg: "Andrea, que cada brinde deste fim de ano celebre amizades verdadeiras, saúde e novos começos.", sig: "Forma relacionada a André, associada a firmeza, coragem e vitalidade." },
+  { nome: "Bellini", msg: "Bellini, que a harmonia tome conta da sua família e que o nosso bolão tenha uma noite mágica no Concurso 3100.", sig: "De origem italiana, ligado a 'belo', 'gracioso' ou 'amável'." },
+  { nome: "Bernardo", msg: "Bernardo, que a força e a alegria acompanhem seus passos neste Natal e em cada dia do próximo ano.", sig: "De origem germânica, significa 'forte como um urso' ou 'corajoso'." },
+  { nome: "Beto", msg: "Roberto, que a luz das velas traga paz ao seu coração e que suas cotas brilhem muito na Mega da Virada.", sig: "Do germânico <em>Hrodebert</em>, significa 'aquele que brilha na glória' ou 'famoso e ilustre'." },
+  { nome: "Claudio", msg: "Claudio, desejo um Natal tranquilo, mesa farta de afeto e um 2027 de estabilidade e vitórias.", sig: "Do latim Claudius, ligado a firmeza, constância e tradição." },
+  { nome: "Clenilda", msg: "Clenilda, que a esperança deste tempo ilumine seus planos e traga muita saúde para a sua caminhada.", sig: "Nome popular brasileiro que evoca força, clareza e luz." },
+  { nome: "Daniele", msg: "Daniele, que a justiça, a paz e a alegria caminhem ao seu lado neste Natal e por todo o ano novo.", sig: "Do hebraico, significa 'Deus é o meu juiz' ou 'confiança divina'." },
+  { nome: "Debora", msg: "Debora, que o seu empenho de todo o ano seja recompensado com momentos doces, saúde e sorte.", sig: "Do hebraico Deborah, significa 'abelha', símbolo de trabalho e doçura." },
+  { nome: "Edivaldo", msg: "Edivaldo, que a proteção e a prosperidade estejam presentes em cada detalhe das suas festas.", sig: "De origem germânica, remete a 'guardião próspero'." },
+  { nome: "Elias", msg: "Elias, que a fé renovada deste Natal traga clareza, descanso e boas colheitas em 2027.", sig: "Do hebraico Eliyahu, significa 'o Senhor é o meu Deus'." },
+  { nome: "Emerson", msg: "Emerson, obrigado pela parceria no bolão! Que o Ano Novo venha repleto de saúde e conquistas.", sig: "De origem inglesa, significa 'filho de Emery', ligado a liderança." },
+  { nome: "Fabio", msg: "Fabio, que suas 02 cotas sejam um convite a sonhar alto e que o Natal traga paz verdadeira.", sig: "Do latim Fabius, associado a prosperidade e colheita." },
+  { nome: "Franz", msg: "Franz, desejo um fim de ano vibrante, boas companhias e muita sorte no sorteio da Virada.", sig: "Variante germânica de Francisco, significa 'livre' e 'franco'." },
+  { nome: "Ge + Jorje", msg: "Maria G (Ge): que o amor, a paz e a luz deste Natal abracem a sua casa e tragam um 2027 cheio de bênçãos. Jorge: que o novo ano multiplique alegrias, saúde e conquistas para você e sua família.", sig: "Maria G (do hebraico Miriam, ligada a 'senhora soberana' ou 'estrela do mar') | Jorge (do grego Geórgios, significa 'agricultor' ou 'aquele que trabalha a terra')." },
+  { nome: "Graziela", msg: "Graziela, que a delicadeza e a gratidão marquem suas celebrações e abram um ciclo de bênçãos.", sig: "Do latim, significa 'cheia de graça' e 'encantadora'." },
+  { nome: "Itapuan", msg: "Itapuan, que sua base siga firme como pedra e seu espírito leve como a brisa das festas.", sig: "Do tupi, remete a 'pedra redonda' ou 'pedra que canta'." },
+  { nome: "Ivonete", msg: "Ivonete, que o aconchego familiar ilumine sua noite de Natal e traga serenidade para o novo ciclo.", sig: "Derivado de Ivo, associado a proteção e nobreza." },
+  { nome: "João Paulo", msg: "João Paulo, que a graça e a sabedoria acompanhem suas escolhas neste Natal e em 2027.", sig: "Combinação de João ('Deus é gracioso') com Paulo ('pequeno', 'notável')." },
+  { nome: "Jpl", msg: "Jeferson, que a paz reine no seu lar e que as suas 02 cotas tragam emoção até a última dezena.", sig: "De origem germânica/inglesa, significa 'paz de Deus' ou 'filho de Jeffrey'." },
+  { nome: "Julio", msg: "Julio, valeu pela organização e pela força no grupo! Que o Natal traga descanso e muita sorte.", sig: "Do latim Julius, ligado a juventude, vigor e constância." },
+  { nome: "Laura Cris", msg: "Laura Cris, que o novo ano coroe seus sonhos com vitórias, saúde e encontros inesquecíveis.", sig: "Laura significa 'loureiro' (vitória); Cris remete a Cristina ('consagrada')." },
+  { nome: "Leandro", msg: "Leandro, que a valentia e o bom humor sigam com você neste Natal e em cada desafio de 2027.", sig: "Do grego Leandros, significa 'homem-leão'." },
+  { nome: "Leonardo", msg: "Leonardo, desejo um Natal de luz, união e muitas conquistas para você e sua família.", sig: "De origem germânica, significa 'forte como um leão'." },
+  { nome: "Luana", msg: "Luana, que a serenidade das noites de dezembro ilumine seus dias e traga ótimas surpresas.", sig: "Evoca luz, graça e harmonia." },
+  { nome: "Maisa", msg: "Maisa, que o carinho de quem você ama aqueça este Natal e abra um ano cheio de saúde.", sig: "Variante carinhosa ligada a Maria e Isa, associada a luz e afeto." },
+  { nome: "Marconi", msg: "Marconi, que a energia das festas impulsione bons caminhos e muita prosperidade.", sig: "Derivado de Marco, ligado a força e iniciativa." },
+  { nome: "Marcos", msg: "Marcos, que o novo ano traga vitórias merecidas, paz no coração e muita sorte no bolão.", sig: "Do latim Marcus, simboliza energia, coragem e ação." },
+  { nome: "Marcos Rey", msg: "Marcos Rey, que a celebração seja à altura da sua história e que 2027 traga grandes alegrias.", sig: "Marcos remete a vigor; Rey evoca realeza e liderança." },
+  { nome: "Maria Eugênia", msg: "Maria Eugênia, que a ternura deste tempo abrace sua família e traga um 2027 abençoado.", sig: "Maria significa 'senhora soberana'; Eugênia significa 'de boa origem'." },
+  { nome: "Maristela", msg: "Maristela, que sua estrela siga guiando bons passos e que suas 02 cotas tragam muita alegria.", sig: "União de Maria com Stella ('estrela' no latim), luz que guia." },
+  { nome: "Messias", msg: "Messias, que a esperança renovada do presépio fortaleça sua casa neste Natal e no Ano Novo.", sig: "Do hebraico Mashiach, significa 'ungido' ou 'enviado'." },
+  { nome: "Mirtes", msg: "Mirtes, desejo paz profunda, saúde e dias leves para encerrar o ano com gratidão.", sig: "Do grego, ligado à murta, símbolo de paz e celebração." },
+  { nome: "Osvaldo", msg: "Osvaldo, que a proteção e a prosperidade estejam sempre presentes no seu caminho.", sig: "De origem germânica, significa 'poder de Deus'." },
+  { nome: "Paula", msg: "Paula, que o Natal seja doce, tranquilo e cheio de motivos para celebrar.", sig: "Do latim Paula, significa 'pequena', 'singela' e sensível." },
+  { nome: "Rafaela", msg: "Rafaela, que o Natal traga muita magia, brinquedos, risos e um 2027 cheio de descobertas!", sig: "Do hebraico Refa'el, significa 'Deus curou' ou 'mensageira da paz'." },
+  { nome: "Renata", msg: "Renata, que este fim de ano seja um belo recomeço, com saúde, paz e sonhos realizados.", sig: "Do latim Renatus, significa 'renascida' e 'renovada'." },
+  { nome: "Ricardo", msg: "Ricardo, que a força e a generosidade sejam retribuídas com um Ano Novo próspero.", sig: "De origem germânica, significa 'rei forte' e 'protetor'." },
+  { nome: "Rodrigo Guerra", msg: "Rodrigo Guerra, que a garra de sempre se transforme em conquistas e sorte na Virada.", sig: "Rodrigo significa 'governante famoso'; Guerra reforça superação." },
+  { nome: "Rodrigo Oliveira", msg: "Rodrigo Oliveira, que a paz e a fartura acompanhem sua mesa neste Natal e em 2027.", sig: "Rodrigo significa 'líder famoso'; Oliveira simboliza paz e prosperidade." },
+  { nome: "Rodrigo Souza", msg: "Rodrigo Souza, obrigado por fazer parte do bolão! Que o novo ano seja de muita união.", sig: "Rodrigo significa 'forte e famoso'; Souza remete a raízes e família." },
+  { nome: "Rosania", msg: "Rosania, que suas festas floresçam em afeto, saúde e boas notícias.", sig: "Variante poética ligada a Rosa, símbolo de delicadeza." },
+  { nome: "Roseli", msg: "Roseli, que a luz deste Natal traga serenidade e um 2027 cheio de luz.", sig: "Combinação ligada a Rosa e Eli/Lis, evocando beleza e ternura." },
+  { nome: "Sandra", msg: "Sandra, desejo um Natal acolhedor e muita sorte para o nosso grupo no Concurso 3100.", sig: "Forma curta de Alessandra, significa 'protetora' ou 'defensora'." },
+  { nome: "Sérgio", msg: "Sérgio, com 02 cotas na disputa, que a virada traga saúde, paz e grandes comemorações.", sig: "Do latim Sergius, associado a 'guardião' e 'servidor leal'." },
+  { nome: "Tania", msg: "Tania, que a magia do Natal renove seus sonhos e ilumine cada novo começo.", sig: "De origem eslava/latina, associada a inspiração e nobreza." },
+  { nome: "Thayde", msg: "Ataide, que a gratidão por reunir tanta gente boa volte em dobro em saúde, paz e sorte!", sig: "De origem germânica, remete a 'nobreza', 'firmeza' e 'proteção'." },
+  { nome: "Thereza", msg: "Thereza, que a colheita deste ano seja farta em amor, saúde e tranquilidade.", sig: "Variante de Teresa, associada a cuidado e acolhimento." },
+  { nome: "Valdirene", msg: "Valdirene, que a serenidade e a proteção acompanhem sua família neste Natal.", sig: "Nome composto que une força, proteção e luz." },
+  { nome: "Vitória", msg: "Vitória, que o novo ano seja marcado por conquistas, amor e momentos inesquecíveis.", sig: "Do latim Victoria, significa 'triunfo' e 'vitória'." },
+  { nome: "Xandão", msg: "Alexandre Pereira, que a alegria do Natal seja contagiante e que a sorte dê as caras na Virada!", sig: "Alexandre vem do grego e significa 'defensor da humanidade'; Pereira remete à árvore da pera e à tradição familiar." }
+];
+
+let rodapeAudioCtx = null;
+let rodapeMusicTimer = null;
+let rodapeMusicStopTimer = null;
+let rodapeMusicPlaying = false;
+let significadoAberto = false;
+let rodapeFogosRaf = null;
+let rodapeParticulas = [];
+
+window.abrirArvoreRodape = function() {
+  const wrap = document.getElementById("rodapeNatal");
+  const btn = document.getElementById("btnAbrirNatalRodape");
+  if (!wrap) return;
+  wrap.style.display = "block";
+  wrap.classList.add("aberto");
+  if (btn) btn.style.display = "none";
+  renderizarArvoreRodape();
+  iniciarFogosRodape();
+  wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+};
+
+window.fecharArvoreRodape = function() {
+  const wrap = document.getElementById("rodapeNatal");
+  const btn = document.getElementById("btnAbrirNatalRodape");
+  if (wrap) {
+    wrap.classList.remove("aberto");
+    wrap.style.display = "none";
+  }
+  if (btn) btn.style.display = "flex";
+  pararMusicaRodape();
+  if (rodapeFogosRaf) { cancelAnimationFrame(rodapeFogosRaf); rodapeFogosRaf = null; }
+};
+
+function renderizarArvoreRodape() {
+  const container = document.getElementById("arvoreRodapeContainer");
+  if (!container || container.dataset.rendered === "1") return;
+  container.dataset.rendered = "1";
+
+  const star = document.createElement("div");
+  star.className = "tree-star";
+  star.textContent = "⭐";
+  container.appendChild(star);
+
+  const palette = ["#c62828", "#2e7d32", "#d84315", "#1565c0", "#ad1457", "#6a1b9a"];
+  let idx = 0;
+  let rowSize = 1;
+  while (idx < mensagensIndividuaisRodape.length) {
+    const row = document.createElement("div");
+    row.className = "tree-row";
+    const slice = mensagensIndividuaisRodape.slice(idx, idx + rowSize);
+    slice.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ornament-btn";
+      btn.style.background = palette[(idx + item.nome.length) % palette.length];
+      btn.textContent = (item.nome === "Rafaela" ? "🧸 " : "🎄 ") + item.nome;
+      btn.onclick = (e) => selecionarParticipanteRodape(item, e.currentTarget);
+      row.appendChild(btn);
+      idx++;
+    });
+    container.appendChild(row);
+    rowSize = Math.min(rowSize + 1, 8);
+  }
+
+  const trunk = document.createElement("div");
+  trunk.className = "tree-trunk";
+  container.appendChild(trunk);
+}
+
+window.selecionarParticipanteRodape = function(item, triggerEl) {
+  const wrap = document.getElementById("rodapeNatal");
+  const card = document.getElementById("cardMensagemRodape");
+  const boxSig = document.getElementById("boxSignificadoNome");
+  const nomesReais = {
+    "Ge + Jorje": {
+      titulo: "Mensagens para Maria G e Jorge",
+      msgHtml:
+        "<strong>Maria G:</strong> Que o amor, a paz e a luz deste Natal abracem a sua casa e tragam um 2027 cheio de bênçãos.<br>" +
+        "<strong>Jorge:</strong> Que o novo ano multiplique alegrias, saúde e conquistas para você e sua família.",
+      sigHtml:
+        "<strong>Maria G:</strong> Do hebraico <em>Miriam</em>, ligada a \"senhora soberana\" ou \"estrela do mar\".<br>" +
+        "<strong>Jorge:</strong> Do grego <em>Geórgios</em>, significa \"agricultor\" ou \"aquele que trabalha a terra\"."
+    },
+    "Beto": {
+      real: "Roberto",
+      msgHtml: item.msg
+    },
+    "Jpl": {
+      real: "Jeferson",
+      msgHtml: item.msg
+    },
+    "Thayde": {
+      real: "Ataide",
+      msgHtml: item.msg
+    },
+    "Xandão": {
+      real: "Alexandre Pereira",
+      msgHtml: item.msg
+    }
+  };
+  const det = nomesReais[item.nome];
+  if (det && det.titulo) {
+    document.getElementById("tituloMsgRodape").textContent = det.titulo;
+    document.getElementById("textoMsgRodape").innerHTML = det.msgHtml;
+    boxSig.innerHTML = det.sigHtml;
+  } else if (det && det.real) {
+    document.getElementById("tituloMsgRodape").textContent = "Mensagem para " + det.real;
+    document.getElementById("textoMsgRodape").innerHTML = det.msgHtml;
+    boxSig.innerHTML = "<strong>" + det.real + ":</strong> " + item.sig;
+  } else {
+    document.getElementById("tituloMsgRodape").textContent = "Mensagem para " + item.nome;
+    document.getElementById("textoMsgRodape").textContent = item.msg;
+    boxSig.innerHTML = "<strong>" + item.nome + ":</strong> " + item.sig;
+  }
+  significadoAberto = false;
+  boxSig.classList.remove("visible");
+  card.classList.add("visible");
+
+  // Posiciona a janelinha logo acima do nome clicado (com fallback se estiver perto do topo)
+  if (wrap && triggerEl) {
+    const wrapRect = wrap.getBoundingClientRect();
+    const btnRect = triggerEl.getBoundingClientRect();
+    const centerX = (btnRect.left - wrapRect.left) + (btnRect.width / 2);
+    const cardWidth = Math.min(wrap.clientWidth * 0.92, 440);
+    const clampedX = Math.max(cardWidth / 2 + 8, Math.min(wrap.clientWidth - cardWidth / 2 - 8, centerX));
+    card.style.left = clampedX + "px";
+    card.style.right = "auto";
+
+    const topRel = btnRect.top - wrapRect.top;
+    const cardHeight = card.offsetHeight || 170;
+    if (topRel - cardHeight - 14 >= 8) {
+      card.style.top = (topRel - 10) + "px";
+      card.style.transform = "translate(-50%, -100%)";
+    } else {
+      card.style.top = (btnRect.bottom - wrapRect.top + 10) + "px";
+      card.style.transform = "translate(-50%, 0)";
+    }
+  }
+  iniciarMusicaRodape60s();
+};
+
+window.fecharCardMensagemRodape = function() {
+  const card = document.getElementById("cardMensagemRodape");
+  if (card) card.classList.remove("visible");
+};
+
+window.toggleSignificadoNome = function() {
+  const boxSig = document.getElementById("boxSignificadoNome");
+  significadoAberto = !significadoAberto;
+  boxSig.classList.toggle("visible", significadoAberto);
+};
+
+function iniciarMusicaRodape60s() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!rodapeAudioCtx) rodapeAudioCtx = new AudioCtx();
+    if (rodapeAudioCtx.state === "suspended") rodapeAudioCtx.resume();
+    pararMusicaRodape();
+    rodapeMusicPlaying = true;
+    atualizarBotaoMusicaRodape();
+
+    const melody = [
+      [392.00, 0.72], [440.00, 0.28], [392.00, 0.90], [329.63, 1.15],
+      [392.00, 0.72], [440.00, 0.28], [392.00, 0.90], [329.63, 1.15],
+      [587.33, 0.90], [587.33, 0.55], [493.88, 1.15],
+      [523.25, 0.90], [523.25, 0.55], [392.00, 1.15],
+      [440.00, 0.90], [440.00, 0.55], [493.88, 0.72], [440.00, 0.28], [392.00, 0.72], [440.00, 0.28], [392.00, 0.90], [329.63, 1.15],
+      [587.33, 0.90], [587.33, 0.55], [659.25, 0.72], [587.33, 0.28], [493.88, 1.15],
+      [523.25, 1.20], [659.25, 1.20], [392.00, 0.72], [329.63, 0.45], [392.00, 0.72], [349.23, 0.45], [261.63, 1.60]
+    ];
+    let step = 0;
+    const playStep = () => {
+      if (!rodapeMusicPlaying || !rodapeAudioCtx) return;
+      const [freq, dur] = melody[step % melody.length];
+      const now = rodapeAudioCtx.currentTime;
+      const osc = rodapeAudioCtx.createOscillator();
+      const gain = rodapeAudioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(gain);
+      gain.connect(rodapeAudioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.04);
+      step++;
+      rodapeMusicTimer = setTimeout(playStep, dur * 1000);
+    };
+    playStep();
+    rodapeMusicStopTimer = setTimeout(() => { pararMusicaRodape(); }, 60000);
+  } catch (e) {}
+}
+
+function pararMusicaRodape() {
+  rodapeMusicPlaying = false;
+  if (rodapeMusicTimer) { clearTimeout(rodapeMusicTimer); rodapeMusicTimer = null; }
+  if (rodapeMusicStopTimer) { clearTimeout(rodapeMusicStopTimer); rodapeMusicStopTimer = null; }
+  atualizarBotaoMusicaRodape();
+}
+
+window.alternarMusicaRodape = function() {
+  if (rodapeMusicPlaying) pararMusicaRodape();
+  else iniciarMusicaRodape60s();
+};
+
+function atualizarBotaoMusicaRodape() {
+  const btn = document.getElementById("btnMusicaRodape");
+  if (btn) btn.textContent = rodapeMusicPlaying ? "⏹️ Parar Música (60s)" : "🎵 Noite Feliz (1 min)";
+}
+
+function iniciarFogosRodape() {
+  const canvas = document.getElementById("footerFireworksCanvas");
+  const wrap = document.getElementById("rodapeNatal");
+  if (!canvas || !wrap) return;
+  const ctx = canvas.getContext("2d");
+  const colors = ["#ffd54f", "#ff5252", "#69f0ae", "#40c4ff", "#ff80ab", "#ffffff"];
+
+  function resize() {
+    canvas.width = wrap.clientWidth;
+    canvas.height = Math.max(wrap.scrollHeight, wrap.clientHeight);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  function burst() {
+    const cx = Math.random() * canvas.width;
+    const cy = Math.random() * Math.min(canvas.height * 0.45, 220) + 25;
+    const col = colors[Math.floor(Math.random() * colors.length)];
+    for (let i = 0; i < 20; i++) {
+      const ang = (Math.PI * 2 * i) / 20;
+      const spd = 1.1 + Math.random() * 2.2;
+      rodapeParticulas.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, alpha: 1, color: col });
+    }
+  }
+
+  let tick = 0;
+  burst();
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (tick % 40 === 0) burst();
+    tick++;
+    rodapeParticulas = rodapeParticulas.filter(pt => pt.alpha > 0.03);
+    for (const pt of rodapeParticulas) {
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.vy += 0.04;
+      pt.alpha *= 0.965;
+      ctx.globalAlpha = pt.alpha;
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    rodapeFogosRaf = requestAnimationFrame(loop);
+  }
+  if (rodapeFogosRaf) cancelAnimationFrame(rodapeFogosRaf);
+  rodapeFogosRaf = requestAnimationFrame(loop);
+}
+
+
+document.addEventListener("DOMContentLoaded", function() {
+  var btnAbrir = document.getElementById("btnAbrirNatalRodape");
+  if (btnAbrir && typeof window.abrirArvoreRodape === "function") {
+    btnAbrir.addEventListener("click", function(e) {
+      e.preventDefault();
+      window.abrirArvoreRodape();
+    });
+  }
+});
+
+
+
+draw();
+document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") fecharCardMensagemRodape(); });
+</script></body></html>
