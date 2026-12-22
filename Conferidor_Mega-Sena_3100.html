@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="format-detection" content="telephone=no">
+<title>Conferidor Mega-Sena - Concurso: 3100</title><style>
+  body { font-family: Arial, sans-serif; background: #E8F5E9; padding: 15px; margin: 0; color: #222; }
+  .box { max-width: 650px; margin: auto; background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.16); border-top: 6px solid #209869; }
+  h2 { text-align: center; color: #209869; margin: 0 0 5px 0; line-height: 1.25; }
+  h2 .conc-sub { display: block; text-align: center; font-size: 0.85em; font-weight: bold; margin-top: 2px; }
+  .sub { text-align: center; font-size: 12px; color: #666; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 12px; }
+  .btn { padding: 9px 0; text-align: center; border: 1.5px solid #ccc; border-radius: 6px; font-weight: bold; font-size: 13px; color: #1B5E20; cursor: pointer; user-select: none; }
+  .btn.on { background: #209869; color: #fff; border-color: #1B5E20; }
+  .row { display: flex; align-items: stretch; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .btn-info-num { flex: 1 1 255px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: #E8F5E9; color: #1B5E20; border: 1.5px solid #209869; border-radius: 9px; font-size: 12px; font-weight: bold; cursor: pointer; text-align: left; line-height: 1.25; }
+  .btn-info-num .seta-dir { font-size: 18px; font-weight: bold; color: #1B5E20; flex-shrink: 0; }
+  .quadrinhos-box { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .dez-box { width: 34px; height: 38px; text-align: center; background: #FFFFFF; border: 2px solid #209869; border-radius: 7px; font-size: 14px; font-weight: bold; color: #1B5E20; padding: 0; outline: none; box-shadow: 0 1px 3px rgba(0,0,0,0.12); transition: all 0.15s ease; }
+  .dez-box:focus { border-color: #1B5E20; background: #F5F5F5; box-shadow: 0 0 0 2px #E8F5E9; }
+  .btn-limpar { padding: 8px 13px; background: #e53935; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+  .btn-zap { width: 100%; padding: 12px; background: #25D366; color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; margin-bottom: 14px; }
+  .sec-title { font-size: 13px; font-weight: bold; color: #209869; margin: 14px 0 6px 0; text-transform: uppercase; }
+  .sec-dez { font-size: 13px; font-weight: bold; color: #FF0000; margin: 12px 0 2px 0; text-transform: uppercase; }
+  table.rateio { width: 100%; table-layout: auto; border-collapse: collapse; margin-bottom: 14px; font-size: 13px; }
+  table.rateio th, table.rateio td { border: 1px solid #ddd; padding: 5px 4px; text-align: center; }
+  table.rateio th { background: #E8F5E9; color: #1B5E20; }
+  table.rateio th.col-fit, table.rateio td.col-fit { width: 1%; white-space: nowrap; }
+  table.rateio th.col-sub, table.rateio td.col-sub { width: auto; white-space: nowrap; }
+  .val-inp { width: 148px; box-sizing: border-box; padding: 4px 5px; border: 1px solid #bbb; border-radius: 4px; text-align: left; font-weight: bold; font-size: 12px; }
+  @media (max-width: 520px) {
+    body { padding: 8px; }
+    .box { padding: 10px 8px; }
+    table.rateio { font-size: 11px; }
+    table.rateio th, table.rateio td { padding: 4px 3px; }
+    .val-inp { width: 128px; padding: 3px 4px; font-size: 10.5px; }
+  }
+  .total-row { background: #E8F5E9; font-weight: bold; color: #209869; font-size: 14px; }
+  .invest-row { background: #fff8e1; font-weight: bold; color: #555; font-size: 13px; }
+  .saldo-row { background: #f1f8e9; font-weight: bold; color: #1B5E20; font-size: 14px; }
+  .card { border: 1px solid #e0e0e0; padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .card.win { border: 2px solid #209869; background: #E8F5E9; }
+  .jg-linha { display: flex; align-items: flex-start; gap: 6px; flex: 1; min-width: 0; }
+  .jg-lbl { font-weight: bold; font-size: 12px; color: #1B5E20; white-space: nowrap; line-height: 26px; flex-shrink: 0; }
+  .jg-bolas { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; flex: 1; min-width: 0; }
+  @media (max-width: 520px) {
+    .jg-bolas.wrap-6 { max-width: 176px; }
+    .jg-bolas.wrap-5 { max-width: 146px; }
+  }
+  .cel-pts { min-width: 64px; padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; text-align: center; font-weight: bold; font-size: 12px; background: #f5f5f5; color: #333; flex-shrink: 0; }
+  .pts-win, table.rateio tr.faixa-win td { background: #209869; color: #fff; border-color: #1B5E20; }
+  .pts-n1, table.rateio tr.faixa-n1 td { background: #00B050; color: #FFFF00; border-color: #008037; font-weight: bold; }
+  .pts-n2, table.rateio tr.faixa-n2 td { background: #7030A0; color: #FFFF00; border-color: #4A148C; font-weight: bold; }
+  .pts-n3, table.rateio tr.faixa-n3 td { background: #FFFF00; color: #FF0000; border-color: #D4AC0D; font-weight: bold; }
+  .pts-n4, table.rateio tr.faixa-n4 td { background: #00695C; color: #FFEB3B; border-color: #004D40; font-weight: bold; }
+  .pts-n5, table.rateio tr.faixa-n5 td { background: #1565C0; color: #FFEB3B; border-color: #0D47A1; font-weight: bold; }
+  .pts-lm15, table.rateio tr.faixa-lm15 td { background: #B4C6E7; color: #000000; border-color: #8EA9DB; font-weight: bold; }
+  .pts-lm16, table.rateio tr.faixa-lm16 td { background: #EC7320; color: #000000; border-color: #C55A11; font-weight: bold; }
+  .pts-lm17, table.rateio tr.faixa-lm17 td { background: #FFFF00; color: #FF0000; border-color: #D4AC0D; font-weight: bold; }
+  .pts-lm18, table.rateio tr.faixa-lm18 td { background: #00B050; color: #FFFF00; border-color: #008037; font-weight: bold; }
+  .pts-lm19, table.rateio tr.faixa-lm19 td { background: #7030A0; color: #FFFF00; border-color: #4A148C; font-weight: bold; }
+  .pts-lm20, table.rateio tr.faixa-lm20 td { background: #C00000; color: #FFFF00; border-color: #800000; font-weight: bold; }
+  .pts-lf11, table.rateio tr.faixa-lf11 td { background: #FFC000; color: #000000; border-color: #D49B00; font-weight: bold; }
+  .pts-lf12, table.rateio tr.faixa-lf12 td { background: #FFFF00; color: #FF0000; border-color: #D4AC0D; font-weight: bold; }
+  .pts-lf13, table.rateio tr.faixa-lf13 td { background: #7030A0; color: #FFFF00; border-color: #4A148C; font-weight: bold; }
+  .pts-lf14, table.rateio tr.faixa-lf14 td { background: #00B050; color: #FFFF00; border-color: #008037; font-weight: bold; }
+  .pts-lf15, table.rateio tr.faixa-lf15 td { background: #FF0000; color: #FFFF00; border-color: #B00000; font-weight: bold; }
+  .pts-qn2, table.rateio tr.faixa-qn2 td { background: #FFC000; color: #000000; border-color: #D49B00; font-weight: bold; }
+  .pts-qn3, table.rateio tr.faixa-qn3 td { background: #FFFF00; color: #FF0000; border-color: #D4AC0D; font-weight: bold; }
+  .pts-qn4, table.rateio tr.faixa-qn4 td { background: #7030A0; color: #FFFF00; border-color: #4A148C; font-weight: bold; }
+  .pts-qn5, table.rateio tr.faixa-qn5 td { background: #00B050; color: #FFFF00; border-color: #008037; font-weight: bold; }
+  table.rateio tr[class*="faixa-"] input.val-inp { background: rgba(255,255,255,0.92); color: #222; border-color: rgba(0,0,0,0.3); }
+  @keyframes piscarPremio { 0%, 100% { opacity: 1; filter: brightness(1); } 50% { opacity: 0.42; filter: brightness(1.22); } }
+  @keyframes pulsarBorda { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.75); } 50% { box-shadow: 0 0 12px 3px rgba(255, 193, 7, 0.95); } }
+  table.rateio tr.premio-pisca td { animation: piscarPremio 1s 30 ease-in-out forwards; }
+  .cel-pts.premio-pisca { animation: piscarPremio 1s 30 ease-in-out forwards; }
+  .card.win.premio-pisca { animation: pulsarBorda 1s 30 ease-in-out forwards; }
+  .bola { display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; background: #f2f2f2; color: #444; border: 1px solid #ddd; font-size: 11.5px; font-weight: bold; }
+  .bola.ok { background: #209869; color: #fff; border-color: #1B5E20; }
+  .footer { text-align: center; font-size: 11px; color: #888; margin-top: 12px; }
+</style></head><body><div class="box">
+  <h2>Conferidor Mega-Sena<br><span class="conc-sub">Concurso: 3100</span></h2>
+  <div class="sub">Toque nos 6 numeros sorteados (<span id="qtd">0</span>/6) ou cole abaixo</div>
+  <div class="grid" id="v"></div>
+  <div class="row"><button type="button" class="btn-info-num" onclick="document.getElementById('d1').focus()"><span>Marque No Volante Os Números Sorteados<br>Ou Cole Os Números Sorteados no Campo</span><span class="seta-dir">&#10095;</span></button><div class="quadrinhos-box" id="qbox"></div><button class="btn-limpar" onclick="limpar()">Limpar</button></div>
+  <button class="btn-zap" onclick="copiarResumo()">Após Conferir os Jogos Copie Aqui e Cole o Resumo da Conferência no WhatsApp</button>
+  <div class="sec-dez" id="lblDezRateio"></div>
+  <div class="sec-title">1. Tabela de Rateio (Premio por Faixa)</div>
+  <table class="rateio"><tr><th class="col-fit">Faixa</th><th class="col-fit">Premio Unitario (R$)</th><th class="col-fit">Acertos</th><th class="col-sub">Subtotal</th></tr>
+    <tr id="tr1"><td class="col-fit"><b>1 Ponto</b></td><td class="col-fit"><input class="val-inp" id="v1" value="Nao Paga - R$ 00,00" oninput="draw()"></td><td class="col-fit" id="p1">0</td><td class="col-sub" id="s1">R$ 0,00</td></tr><tr id="tr2"><td class="col-fit"><b>Duque (2)</b></td><td class="col-fit"><input class="val-inp" id="v2" value="Nao Paga - R$ 00,00" oninput="draw()"></td><td class="col-fit" id="p2">0</td><td class="col-sub" id="s2">R$ 0,00</td></tr><tr id="tr3"><td class="col-fit"><b>Terno (3)</b></td><td class="col-fit"><input class="val-inp" id="v3" value="Nao Paga - R$ 00,00" oninput="draw()"></td><td class="col-fit" id="p3">0</td><td class="col-sub" id="s3">R$ 0,00</td></tr><tr id="tr4"><td class="col-fit"><b>Quadra (4)</b></td><td class="col-fit"><input class="val-inp" id="v4" value="R$ 1.700,00" oninput="draw()"></td><td class="col-fit" id="p4">0</td><td class="col-sub" id="s4">R$ 0,00</td></tr><tr id="tr5"><td class="col-fit"><b>Quina (5)</b></td><td class="col-fit"><input class="val-inp" id="v5" value="R$ 27.000,00" oninput="draw()"></td><td class="col-fit" id="p5">0</td><td class="col-sub" id="s5">R$ 0,00</td></tr><tr id="tr6"><td class="col-fit"><b>Sena (6)</b></td><td class="col-fit"><input class="val-inp" id="v6" value="R$ 1.000.000.000,00" oninput="draw()"></td><td class="col-fit" id="p6">0</td><td class="col-sub" id="s6">R$ 0,00</td></tr>
+    <tr class="total-row"><td colspan="3">Valor Bruto</td><td class="col-sub" id="totalBruto">R$ 0,00</td></tr>
+    <tr class="invest-row"><td colspan="3" id="lblInvest">Valor dos Jogos</td><td class="col-sub" id="totalInvest">R$ 0,00</td></tr>
+    <tr class="saldo-row"><td colspan="3">Saldo Líquido </td><td class="col-sub" id="saldoLiq">R$ 0,00</td></tr>
+  </table>
+  <div class="sec-title">2. Conferencia dos Jogos</div>
+  <div id="lista"></div>
+  <div class="footer">Gerado em 22/12/2026 11:08 | Julio</div>
+</div><script>
+const modalidade = "Mega-Sena";
+const totalVolante = 60, maxSort = 6, minWin = 4;
+const faixasPremio = [1,2,3,4,5,6], faixasZap = [1,2,3,4,5,6];
+const nomeFaixa = {1:"*1 ponto:*",2:"*Duque 2* pts:",3:"*Terno 3* pts:",4:"*Quadra 4* pts:",5:"*Quina 5* pts:",6:"*Sena 6* pts:"};
+const jogos = ["02 10 13 42 49 53 58","01 10 13 17 42 53 57","07 20 21 42 45 46 49","13 17 23 27 40 46 53","02 10 19 21 36 45 46","13 17 27 42 46 53 58","10 20 21 23 41 43 53","10 13 17 23 36 45 59","10 13 19 43 53 57 58","05 10 45 49 51 53 58","01 02 13 27 36 40 43","07 09 20 25 36 45 51","07 09 17 42 45 46 49","03 20 25 34 43 45 59","01 03 17 20 29 45 58","01 05 07 20 34 49 57","02 07 25 46 51 53 59","02 19 34 41 43 46 51","02 09 19 27 45 57 58","09 10 21 25 42 46 53","02 20 23 34 40 42 59","02 09 10 13 42 57 58","01 05 10 19 46 51 57","05 19 23 27 34 42 59","05 10 36 42 45 51 53","01 09 20 29 36 42 51","01 03 05 10 21 34 42","01 10 17 21 41 42 45","05 09 10 13 34 49 58","01 02 13 25 42 58 59","02 13 20 25 40 41 51","07 27 34 40 41 42 58","05 07 13 21 36 41 46","03 21 36 40 43 45 49","09 10 25 29 40 53 58","07 20 36 41 43 51 59","03 21 29 36 46 53 59","20 29 34 45 46 49 51","02 10 19 21 41 46 57","07 23 36 40 41 45 57","10 21 34 36 46 58 59","02 05 40 42 43 45 46","02 17 27 34 42 45 58","02 27 41 42 43 46 51","10 13 20 34 43 51 59","01 17 21 34 40 46 51","02 03 27 46 51 58 59","02 07 20 25 36 40 59","02 07 23 27 49 57 58","10 17 36 49 53 58 59","02 03 10 19 27 49 53","03 17 41 42 43 57 58","05 20 23 41 42 51 59","10 21 23 34 40 49 57","01 02 07 10 21 43 46","03 05 42 43 51 57 58","19 21 41 46 49 51 58","14 22 26 47 55 56 60","11 12 28 35 38 54 55","06 11 18 32 33 47 55","08 22 28 32 39 47 56","15 16 31 32 38 44 60","08 15 18 22 31 37 39","06 08 12 38 39 44 47","14 15 18 31 47 52 55","06 12 14 15 47 52 60","08 12 14 31 32 48 55","04 14 28 30 35 47 54","11 12 16 33 35 52 54","15 30 31 35 48 52 54","11 14 16 18 39 44 54","28 30 31 33 39 48 56","15 24 30 38 44 47 50","15 18 31 32 38 39 55","08 11 18 30 33 38 52","11 16 24 38 50 55 56","15 16 35 47 48 50 52","06 08 11 16 38 47 54","04 08 14 16 24 39 47","04 14 26 32 33 37 55","04 06 28 31 37 39 44","06 14 18 31 39 47 55","15 24 38 47 48 54 55","06 15 16 32 37 44 56","06 08 14 26 31 44 55","16 22 33 37 50 55 60","11 18 24 33 35 47 56","15 22 30 37 38 44 60","08 28 33 38 47 55 60","04 18 22 30 33 37 39","04 11 12 33 47 56 60","15 28 31 35 38 52 54","12 16 35 37 44 54 55","18 28 33 47 54 55 60","16 18 28 31 37 52 60","06 26 37 44 54 55 60","04 14 30 31 39 48 55","06 08 11 26 35 47 60","06 18 33 35 37 50 56","04 06 14 31 32 37 50","04 06 08 30 31 37 47","08 18 28 31 32 47 48","04 06 11 14 26 35 39","04 06 18 37 39 50 52","08 11 18 35 50 54 60","06 26 39 47 48 52 55","16 28 32 39 47 55 56","04 15 26 30 31 44 56","06 12 14 28 31 35 55","11 12 16 18 22 39 60","04 06 08 15 30 31 48","14 18 31 33 38 55 60","11 12 28 31 35 44 52","04 12 37 44 47 48 56","12 14 25 30 49 59 60","02 04 32 34 35 36 60","04 18 37 39 57 59 60","01 02 05 07 10 44 56","07 14 41 45 48 50 60"].map(function(j) { return j.split(" ").map(function(s) { let n = parseInt(s, 10); return (modalidade === "Lotomania" && n === 0) ? 100 : n; }); });
+const concurso = "3100";
+const valorJogo = 42.00, valorJogoBR = "42,00";
+function comb(n, k) { if (k < 0 || k > n) return 0; if (k === 0 || k === n) return 1; if (k > n / 2) k = n - k; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - i + 1) / i; return Math.round(r); }
+function multPremio(nD, ac, faixa) {
+  if (modalidade.indexOf("Mega-Sena") !== -1) { if (nD <= 6) return (ac === faixa ? 1 : 0); return comb(ac, faixa) * comb(nD - ac, 6 - faixa); }
+  if (modalidade === "Quina") { if (nD <= 5) return (ac === faixa ? 1 : 0); return comb(ac, faixa) * comb(nD - ac, 5 - faixa); }
+  if (modalidade === "Lotofácil") { if (nD <= 15) return (ac === faixa ? 1 : 0); return comb(ac, faixa) * comb(nD - ac, 15 - faixa); }
+  return (ac === faixa ? 1 : 0);
+}
+let sel = new Set();
+function fmtDez(n) { return (modalidade === "Lotomania" && n === 100) ? "00" : String(n).padStart(2, "0"); }
+const v = document.getElementById("v");
+for (let i = 1; i <= totalVolante; i++) { let d = document.createElement("div"); d.className = "btn"; d.id = "b" + i; d.innerText = fmtDez(i); d.onclick = function() { tog(i); }; v.appendChild(d); }
+function parseMoeda(s) { let m = String(s).match(/[0-9]+(?:[.,][0-9]+)*/); if (!m) return 0; return parseFloat(m[0].split(".").join("").replace(",", ".")) || 0; }
+function fmtMoeda(n) { return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+const qbox = document.getElementById("qbox");
+for (let i = 1; i <= maxSort; i++) { let inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "numeric"; inp.className = "dez-box"; inp.id = "d" + i; inp.onpaste = function(e) { colarNosQuadrinhos(e, i); }; inp.oninput = function() { digitarQuadrinho(i); }; inp.onkeydown = function(e) { teclaQuadrinho(e, i); }; qbox.appendChild(inp); }
+function tog(n) { if (sel.has(n)) sel.delete(n); else if (sel.size < maxSort) sel.add(n); up(true); }
+function colarNosQuadrinhos(e, idxIni) {
+  let txt = (e.clipboardData || window.clipboardData).getData("text") || "";
+  let nums = txt.match(/[0-9]+/g) || [];
+  if (nums.length > 1 || (nums.length === 1 && nums[0].length > 2)) {
+    e.preventDefault();
+    if (nums.length === 1 && nums[0].length > 2) { nums = nums[0].match(/.{1,2}/g) || []; }
+    let pos = idxIni;
+    for (let k = 0; k < nums.length && pos <= maxSort; k++) {
+      let raw = parseInt(nums[k], 10);
+      let n = (modalidade === "Lotomania" && raw === 0) ? 100 : raw;
+      if (n >= 1 && n <= totalVolante) { document.getElementById("d" + pos).value = fmtDez(n); pos++; }
+    }
+    sincronizarDosQuadrinhos();
+  }
+}
+function digitarQuadrinho(idx) {
+  let el = document.getElementById("d" + idx);
+  let dig = el.value.replace(/[^0-9]/g, "");
+  if (dig.length > 2) {
+    let partes = dig.match(/.{1,2}/g) || [];
+    let pos = idx;
+    for (let k = 0; k < partes.length && pos <= maxSort; k++) {
+      let raw = parseInt(partes[k], 10);
+      let n = (modalidade === "Lotomania" && raw === 0) ? 100 : raw;
+      if (n >= 1 && n <= totalVolante) { document.getElementById("d" + pos).value = fmtDez(n); pos++; }
+    }
+  } else {
+    el.value = dig;
+    if (dig.length === 2 && idx < maxSort) { document.getElementById("d" + (idx + 1)).focus(); }
+  }
+  sincronizarDosQuadrinhos();
+}
+function teclaQuadrinho(e, idx) {
+  let el = document.getElementById("d" + idx);
+  if (e.key === "Backspace" && el.value === "" && idx > 1) { document.getElementById("d" + (idx - 1)).focus(); }
+}
+function sincronizarDosQuadrinhos() {
+  sel.clear();
+  for (let i = 1; i <= maxSort; i++) {
+    let val = document.getElementById("d" + i).value.trim();
+    if (val !== "") {
+      let raw = parseInt(val, 10);
+      let n = (modalidade === "Lotomania" && raw === 0) ? 100 : raw;
+      if (n >= 1 && n <= totalVolante && sel.size < maxSort) sel.add(n);
+    }
+  }
+  up(false);
+}
+function limpar() { sel.clear(); for (let i = 1; i <= maxSort; i++) document.getElementById("d" + i).value = ""; up(true); }
+function up(setInp) { document.getElementById("qtd").innerText = sel.size; for (let i = 1; i <= totalVolante; i++) document.getElementById("b" + i).className = sel.has(i) ? "btn on" : "btn"; if (setInp) { let arr = Array.from(sel).sort(function(a, b) { return a - b; }); for (let i = 1; i <= maxSort; i++) { document.getElementById("d" + i).value = (i <= arr.length) ? fmtDez(arr[i - 1]) : ""; } } draw(); }
+function nivelFaixa(k) {
+  if (modalidade.indexOf("Mega-Sena") !== -1) { if (k === 4) return 1; if (k === 5) return 2; if (k === 6) return 3; return 0; }
+  if (modalidade === "Quina") { if (k === 2) return "qn2"; if (k === 3) return "qn3"; if (k === 4) return "qn4"; if (k === 5) return "qn5"; return 0; }
+  if (modalidade === "Lotofácil") { if (k === 11) return "lf11"; if (k === 12) return "lf12"; if (k === 13) return "lf13"; if (k === 14) return "lf14"; if (k === 15) return "lf15"; return 0; }
+  if (modalidade === "Lotomania") { if (k === 15) return "lm15"; if (k === 16) return "lm16"; if (k === 17) return "lm17"; if (k === 18) return "lm18"; if (k === 19) return "lm19"; if (k === 20 || k === 0) return "lm20"; return 0; }
+  return 0;
+}
+function draw() {
+  const l = document.getElementById("lista"); l.innerHTML = ""; let c = {}; faixasPremio.forEach(k => c[k] = 0);
+  for (let ix = 0; ix < jogos.length; ix++) {
+    let jg = jogos[ix], ac = 0;
+    let divLinha = document.createElement("div"); divLinha.className = "jg-linha";
+    let lbl = document.createElement("span"); lbl.className = "jg-lbl"; lbl.innerText = "Jg." + String(ix + 1).padStart(3, "0") + ":"; divLinha.appendChild(lbl);
+    let divBolas = document.createElement("div");
+    let isMSouQN = (modalidade.indexOf("Mega-Sena") !== -1 || modalidade === "Quina");
+    divBolas.className = (modalidade === "Lotomania") ? "jg-bolas wrap-5" : ((isMSouQN && jg.length > 6 && jg.length <= 15) ? "jg-bolas wrap-6" : "jg-bolas");
+    for (let j = 0; j < jg.length; j++) { let n = jg[j], ok = sel.has(n); if (ok) ac++; let sp = document.createElement("span"); sp.className = ok ? "bola ok" : "bola"; sp.innerText = fmtDez(n); divBolas.appendChild(sp); }
+    divLinha.appendChild(divBolas);
+    let isZeroPremLM = (modalidade === "Lotomania" && sel.size === 20 && ac === 0);
+    if (ac === 0 && modalidade === "Lotomania" && sel.size === 20) { if (c.hasOwnProperty(0)) c[0]++; }
+    else {
+      let nD = jg.length;
+      let isDesd = (modalidade.indexOf("Mega-Sena") !== -1 && nD > 6) || (modalidade === "Quina" && nD > 5) || (modalidade === "Lotofácil" && nD > 15);
+      if (isDesd) {
+        faixasPremio.forEach(fx => { if (fx >= minWin) c[fx] += multPremio(nD, ac, fx); });
+        if (ac < minWin && c.hasOwnProperty(ac)) c[ac]++;
+      } else if (c.hasOwnProperty(ac)) { c[ac]++; }
+    }
+    let premiado = isZeroPremLM || ac >= minWin;
+    let cd = document.createElement("div"); cd.className = premiado ? "card win premio-pisca" : "card";
+    let clsPts = "cel-pts"; if (premiado) { let nv = nivelFaixa(isZeroPremLM ? 20 : ac); clsPts += (nv ? ((String(nv).indexOf("lm") === 0 || String(nv).indexOf("lf") === 0 || String(nv).indexOf("qn") === 0) ? " pts-" + nv : " pts-n" + nv) : " pts-win") + " premio-pisca"; } let cel = document.createElement("div"); cel.className = clsPts; cel.innerText = ac + " Pts";
+    cd.appendChild(divLinha); cd.appendChild(cel); l.appendChild(cd);
+  }
+  let tot = 0;
+  faixasPremio.forEach(k => { if (modalidade === "Lotomania" && k === 0 && !(sel.size === 20 && c[0] > 0)) { c[0] = 0; } let vNum = parseMoeda(document.getElementById("v" + k).value); document.getElementById("p" + k).innerText = c[k]; let sub = c[k] * vNum; tot += sub; document.getElementById("s" + k).innerText = fmtMoeda(sub); let trEl = document.getElementById("tr" + k); if (trEl) { if (modalidade === "Lotomania" && k === 0) { trEl.style.display = (sel.size === 20 && c[0] > 0) ? "" : "none"; } let nv = nivelFaixa(k); trEl.className = (c[k] > 0 && vNum > 0) ? ((nv ? ((String(nv).indexOf("lm") === 0 || String(nv).indexOf("lf") === 0 || String(nv).indexOf("qn") === 0) ? "faixa-" + nv : "faixa-n" + nv) : "faixa-win") + " premio-pisca") : ""; } });
+  let invest = jogos.length * valorJogo, liq = tot - invest;
+  document.getElementById("totalBruto").innerText = fmtMoeda(tot);
+  document.getElementById("lblInvest").innerText = "Valor dos Jogos (" + jogos.length + " x R$ " + valorJogoBR + ")";
+  document.getElementById("totalInvest").innerText = fmtMoeda(invest);
+  let elLiq = document.getElementById("saldoLiq"); elLiq.innerText = fmtMoeda(liq); elLiq.style.color = liq >= 0 ? "#1b5e20" : "#c62828";
+  let maxDezHtml = jogos.reduce((m, j) => Math.max(m, j.length), 0);
+  let elDezRat = document.getElementById("lblDezRateio");
+  if (elDezRat) elDezRat.innerText = maxDezHtml > 0 ? "Jogos de " + String(maxDezHtml).padStart(2, "0") + " Dezenas" : "";
+}
+function blindarZap(txt) { return Array.from(String(txt)).join(String.fromCharCode(8203)); }
+function paraNegritoUnicode(str) { var zwsp = String.fromCharCode(8203), chars = []; for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); if (c >= 48 && c <= 57) chars.push(String.fromCodePoint(0x1D7EC + (c - 48))); else chars.push(str.charAt(i)); } return chars.join(zwsp); }
+function paraNormalUnicode(str) { var zwsp = String.fromCharCode(8203), chars = []; for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); if (c >= 48 && c <= 57) chars.push(String.fromCodePoint(0x1D7E2 + (c - 48))); else chars.push(str.charAt(i)); } return chars.join(zwsp); }
+function fmtMoedaZapNegrito(val) { var s = fmtMoeda(val); var m = s.match(/^(R\$)\s*(.+)$/); if (!m) return paraNegritoUnicode(s); return "*" + blindarZap(m[1]) + "*" + String.fromCharCode(160) + paraNegritoUnicode(m[2]); }
+function fmtMoedaZapNormal(val) { var s = fmtMoeda(val); var m = s.match(/^(R\$)\s*(.+)$/); if (!m) return paraNormalUnicode(s); return "*" + blindarZap(m[1]) + "*" + String.fromCharCode(160) + paraNormalUnicode(m[2]); }
+function copiarResumo() {
+  if (sel.size === 0) { alert("Selecione os numeros sorteados primeiro!"); return; }
+  var nl = String.fromCharCode(10), zwsp = String.fromCharCode(8203);
+  var eTrevo = String.fromCodePoint(0x1F340), eBola = String.fromCodePoint(0x1F3B1), eGraf = String.fromCodePoint(0x1F4CA), eCheck = String.fromCodePoint(0x2705), eTrofeu = String.fromCodePoint(0x1F3C6), eMoney = String.fromCodePoint(0x1F4B5);
+  var ordNums = Array.from(sel).sort(function(a, b) { return a - b; });
+  var ord = ""; if (modalidade === "Lotomania" || modalidade === "Lotofácil") { for (var r = 0; r < ordNums.length; r += 5) { if (r > 0) ord += nl; ord += "         *" + ordNums.slice(r, r + 5).map(function(n) { return blindarZap(fmtDez(n)); }).join("  ") + "*"; } } else { ord = "        *" + ordNums.map(function(n) { return blindarZap(fmtDez(n)); }).join("  ") + "*"; }
+  var c = {}, prem = ""; faixasZap.forEach(k => c[k] = 0);
+  for (var ix = 0; ix < jogos.length; ix++) {
+    var jg = jogos[ix], ac = 0;
+    for (var j = 0; j < jg.length; j++) { if (sel.has(jg[j])) ac++; }
+    var isZeroPremLM = (modalidade === "Lotomania" && sel.size === 20 && ac === 0);
+    if (ac === 0 && modalidade === "Lotomania" && sel.size === 20) { if (c.hasOwnProperty(0)) c[0]++; }
+    else {
+      var nD = jg.length;
+      var isDesd = (modalidade.indexOf("Mega-Sena") !== -1 && nD > 6) || (modalidade === "Quina" && nD > 5) || (modalidade === "Lotofácil" && nD > 15);
+      if (isDesd) {
+        faixasZap.forEach(fx => { if (fx >= minWin) c[fx] += multPremio(nD, ac, fx); });
+        if (ac < minWin && c.hasOwnProperty(ac)) c[ac]++;
+      } else if (c.hasOwnProperty(ac)) { c[ac]++; }
+    }
+    if (isZeroPremLM || ac >= minWin) {
+      var tokens = jg.map(n => { var s = fmtDez(n); return (sel.has(n) ? paraNegritoUnicode(s.charAt(0)) + zwsp + paraNegritoUnicode(s.charAt(1)) : paraNormalUnicode(s.charAt(0)) + zwsp + paraNormalUnicode(s.charAt(1))); });
+      var seq = "", isMSouQNZap = (modalidade.indexOf("Mega-Sena") !== -1 || modalidade === "Quina");
+      if (modalidade === "Lotomania" || modalidade === "Lotofácil") { for (var r = 0; r < tokens.length; r += 5) { if (r > 0) seq += nl + "                "; seq += tokens.slice(r, r + 5).join("  "); } }
+      else if (isMSouQNZap && tokens.length >= 13) { for (var r = 0; r < tokens.length; r += 5) { if (r > 0) seq += nl + "                "; seq += tokens.slice(r, r + 5).join("  "); } }
+      else if (isMSouQNZap && (tokens.length === 11 || tokens.length === 12)) { seq = tokens.slice(0, 6).join("  ") + nl + "                " + tokens.slice(6).join("  "); }
+      else if (isMSouQNZap && tokens.length === 10) { seq = tokens.slice(0, 5).join("  ") + nl + "                " + tokens.slice(5).join("  "); }
+      else if (isMSouQNZap && tokens.length === 9) { seq = tokens.slice(0, 5).join("  ") + nl + "                  " + tokens.slice(5).join("  "); }
+      else if (isMSouQNZap && tokens.length === 8) { for (var r = 0; r < tokens.length; r += 4) { if (r > 0) seq += nl + "                 "; seq += tokens.slice(r, r + 4).join("  "); } }
+      else if (isMSouQNZap && tokens.length === 7) { seq = tokens.slice(0, 6).join("  ") + nl + "                 " + tokens[6]; }
+      else { seq = tokens.join("  "); }
+      var padPts = (modalidade === "Lotomania" || modalidade === "Lotofácil") ? "                           " : (isMSouQNZap ? (((tokens.length === 11 || tokens.length === 12) ? "                              " : ((tokens.length === 10 || tokens.length === 13) ? "                            " : ((tokens.length === 14 || tokens.length === 15) ? "                           " : (tokens.length === 9 ? "                          " : (tokens.length === 8 ? "                         " : (tokens.length === 7 ? "                            " : (modalidade === "Quina" ? "                        " : "                            ")))))))) : "                            ");
+      prem += "Jg." + zwsp + String(ix + 1).padStart(3, "0") + ":  " + seq + nl + padPts + "*" + paraNegritoUnicode(String(ac)) + "* Pts" + nl + nl;
+    }
+  }
+  var invest = jogos.length * valorJogo;
+  var txt = "*Para quem não conferiu ou não conseguiu conferir, segue resumo da conferencia abaixo*" + nl + nl + eTrevo + " *Conferência " + modalidade + "* " + eTrevo + nl + nl;
+  if (concurso !== "") txt += eBola + " *Concurso: " + paraNormalUnicode(concurso) + "*" + nl;
+  var maxDezZap = jogos.reduce(function(m, j) { return Math.max(m, j.length); }, 0);
+  var infoDezZap = maxDezZap > 0 ? eBola + " *Jogos de " + paraNegritoUnicode(String(maxDezZap).padStart(2, "0")) + " Dezenas*" + nl + nl : "";
+  txt += infoDezZap + eBola + " *Números Sorteados:*" + nl + ord + nl + nl + eGraf + " *RESUMO DE ACERTOS:*" + nl + "       *" + paraNegritoUnicode(String(jogos.length)) + (jogos.length === 1 ? " jogo*" : " jogos*") + " -> " + fmtMoedaZapNegrito(invest) + nl + nl;
+  var tem = false, tot = 0;
+  faixasZap.forEach(k => { if (c[k] > 0) { var elV = document.getElementById("v" + k); var vRaw = elV ? String(elV.value) : "Nao Paga"; var sub = elV ? (c[k] * parseMoeda(vRaw)) : 0; var naoPaga = (!elV || (sub === 0 && vRaw.toLowerCase().indexOf("nao paga") !== -1)); tot += sub; var qtdStr = "*" + paraNormalUnicode(String(c[k])) + (c[k] === 1 ? " jogo*" : " jogos*"); txt += eCheck + " " + nomeFaixa[k] + " " + qtdStr + nl + "        " + (naoPaga ? fmtMoedaZapNormal(sub) + " -> Nao paga" : fmtMoedaZapNegrito(sub)) + nl + nl; tem = true; } });
+  if (!tem) txt += "Nenhum bilhete premiado desta vez." + nl;
+  else txt += eMoney + " *VALOR BRUTO:*" + nl + "        " + fmtMoedaZapNegrito(tot) + nl + nl + eTrofeu + " *Jogos Premiados:*" + nl + (prem !== "" ? prem : "Nenhum jogo premiado." + nl);
+  txt += nl + "Gerado por: Julio";
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function() { alert("Resumo copiado!"); }).catch(function() { prompt("Copie:", txt); }); else prompt("Copie:", txt);
+}
+draw();</script></body></html>
