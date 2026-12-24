@@ -395,9 +395,6 @@
   </table>
   <div class="sec-title">2. Conferencia dos Jogos</div>
   <div id="lista"></div>
-  <button type="button" class="btn-abrir-natal-rodape" id="btnAbrirNatalRodape" onclick="abrirArvoreRodape()">
-    <span>✨</span><span>Leia Aqui Sua Mensagem de Natal</span><span>🎄</span>
-  </button>
   <div class="footer-natal-wrap" id="rodapeNatal" style="display:none;">
     <canvas id="footerFireworksCanvas"></canvas>
     <div class="footer-natal-content">
@@ -682,11 +679,9 @@ let rodapeParticulas = [];
 
 window.abrirArvoreRodape = function() {
   const wrap = document.getElementById("rodapeNatal");
-  const btn = document.getElementById("btnAbrirNatalRodape");
   if (!wrap) return;
   wrap.style.display = "block";
   wrap.classList.add("aberto");
-  if (btn) btn.style.display = "none";
   renderizarArvoreRodape();
   iniciarFogosRodape();
   wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -694,12 +689,10 @@ window.abrirArvoreRodape = function() {
 
 window.fecharArvoreRodape = function() {
   const wrap = document.getElementById("rodapeNatal");
-  const btn = document.getElementById("btnAbrirNatalRodape");
   if (wrap) {
     wrap.classList.remove("aberto");
     wrap.style.display = "none";
   }
-  if (btn) btn.style.display = "flex";
   pararMusicaRodape();
   if (rodapeFogosRaf) { cancelAnimationFrame(rodapeFogosRaf); rodapeFogosRaf = null; }
 };
@@ -982,15 +975,7 @@ function iniciarFogosRodape() {
 }
 
 
-document.addEventListener("DOMContentLoaded", function() {
-  var btnAbrir = document.getElementById("btnAbrirNatalRodape");
-  if (btnAbrir && typeof window.abrirArvoreRodape === "function") {
-    btnAbrir.addEventListener("click", function(e) {
-      e.preventDefault();
-      window.abrirArvoreRodape();
-    });
-  }
-});
+
 
 
 
