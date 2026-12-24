@@ -121,7 +121,24 @@
     0% { left: -75%; }
     55%, 100% { left: 135%; }
   }
-  .footer-natal-wrap { display: none; margin-top: 12px; background: radial-gradient(circle at 50% 0%, rgba(255, 213, 79, 0.22) 0%, transparent 48%), repeating-linear-gradient(135deg, rgba(198, 40, 40, 0.14) 0px, rgba(198, 40, 40, 0.14) 18px, rgba(27, 94, 32, 0.16) 18px, rgba(27, 94, 32, 0.16) 36px), linear-gradient(180deg, #0d3b24 0%, #061b12 68%, #030e09 100%); border: 2.5px solid #ffd54f; border-radius: 16px; padding: 16px 12px 20px; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 0 24px rgba(255, 213, 79, 0.14); position: relative; overflow: hidden; }
+  .footer-natal-wrap {
+    display: none;
+    margin-top: 12px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 241, 168, 0.42) 0%, rgba(255, 193, 7, 0.14) 28%, transparent 58%),
+      radial-gradient(circle at 12% 22%, rgba(229, 57, 53, 0.34) 0%, transparent 42%),
+      radial-gradient(circle at 88% 26%, rgba(46, 125, 50, 0.36) 0%, transparent 42%),
+      radial-gradient(circle at 18% 82%, rgba(46, 125, 50, 0.32) 0%, transparent 46%),
+      radial-gradient(circle at 84% 84%, rgba(198, 40, 40, 0.36) 0%, transparent 46%),
+      linear-gradient(160deg, #0b3d22 0%, #14532d 36%, #6b151a 72%, #1b0b0e 100%);
+    border: 2.5px solid #ffd54f;
+    border-radius: 16px;
+    padding: 16px 12px 20px;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 0 28px rgba(255, 213, 79, 0.18);
+    position: relative;
+    overflow: hidden;
+  }
   .footer-natal-wrap.aberto { display: block; }
   #footerFireworksCanvas {
     position: absolute;
@@ -206,6 +223,7 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.35);
     transition: transform 0.14s ease;
     white-space: nowrap;
+    max-width: 100%;
   }
   .ornament-btn:hover { transform: scale(1.08); }
   .tree-trunk {
@@ -326,10 +344,37 @@
   }
   .msg-meaning-box.visible { display: block; }
   @media (max-width: 560px) {
-    .btn-abrir-natal-rodape { font-size: 14px; padding: 13px 10px; }
-    .ornament-btn { padding: 4px 7px; font-size: 10.5px; }
-    .presepio-arco-figuras { font-size: 21px; padding: 6px 10px; gap: 5px; }
-    .vela-acesa .cera { height: 22px; width: 9px; }
+    .footer-natal-wrap { padding: 12px 8px 16px; border-radius: 12px; }
+    .footer-natal-title { font-size: 15px; }
+    .footer-natal-controls { width: 100%; justify-content: space-between; }
+    .footer-natal-btn { font-size: 11px; padding: 5px 8px; }
+    .btn-abrir-natal-rodape { font-size: 13.5px; padding: 12px 10px; gap: 6px; }
+    .tree-wrapper { gap: 5px; padding: 4px 2px 10px; }
+    .tree-row {
+      gap: 3px;
+      width: 100%;
+      flex-wrap: nowrap;
+      justify-content: center;
+    }
+    .ornament-btn {
+      padding: 3px 4px;
+      font-size: 8.5px;
+      line-height: 1.15;
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+      flex: 0 1 auto;
+    }
+    .tree-star { font-size: 28px; }
+    .tree-trunk { width: 60px; height: 24px; }
+    .presepio-arco-wrap { padding: 14px 8px 12px; border-radius: 90px 90px 14px 14px; }
+    .presepio-arco-palco { gap: 5px; }
+    .presepio-arco-figuras { font-size: 18px; padding: 5px 8px; gap: 3px; flex-wrap: wrap; justify-content: center; }
+    .vela-acesa { min-width: 20px; }
+    .vela-acesa .cera { height: 20px; width: 8px; }
+    .presepio-arco-legenda { font-size: 10.5px; }
+    .msg-card-footer { width: calc(100% - 16px); max-width: 360px; padding: 12px 13px; font-size: 13px; }
+    .msg-card-footer h4 { font-size: 15px; }
+    .msg-card-footer p { font-size: 12.5px; }
   }
 
 </style></head><body><div class="box">
@@ -355,7 +400,7 @@
     <canvas id="footerFireworksCanvas"></canvas>
     <div class="footer-natal-content">
       <div class="footer-natal-top">
-        <h3 class="footer-natal-title">🎄 Árvore de Natal &amp; Mensagens Individuais</h3>
+        <h3 class="footer-natal-title">🎄 Aos Participantes</h3>
         <div class="footer-natal-controls">
           <button type="button" class="footer-natal-btn" id="btnMusicaRodape" onclick="alternarMusicaRodape()">🎵 Noite Feliz (1 min)</button>
           <button type="button" class="footer-natal-btn" onclick="fecharArvoreRodape()">✕ Ocultar</button>
@@ -564,65 +609,65 @@ function copiarResumo() {
 }
 
 const mensagensIndividuaisRodape = [
-  { nome: "Abílio", msg: "Abílio, que o Natal traga serenidade para o seu caminho e que o Concurso 3100 coroe sua confiança com uma virada inesquecível.", sig: "De origem latina, significa 'hábil', 'capaz' ou 'que sabe fazer'." },
-  { nome: "Adriana", msg: "Adriana, desejo dias luminosos, saúde plena e muitas alegrias compartilhadas — e que a sorte abrace suas cotas na Virada.", sig: "Do latim Hadrianus, remete a quem vem de Ádria ou à imensidão do mar." },
-  { nome: "Alaide", msg: "Alaide, que a paz desta noite abrace a sua casa e que o Ano Novo abra portas de prosperidade e boas surpresas.", sig: "Variante de Adelaide, de origem germânica, significa 'de nobre linhagem'." },
+  { nome: "Jpl", msg: "Jeferson, que a paz reine no seu lar e que as suas 02 cotas tragam emoção até a última dezena.", sig: "De origem germânica/inglesa, significa 'paz de Deus' ou 'filho de Jeffrey'." },
   { nome: "Alex", msg: "Alex, obrigado por somar no bolão! Que 2027 seja de conquistas firmes e muita luz para você e os seus.", sig: "Abreviação de Alexandre, do grego, significa 'defensor da humanidade'." },
-  { nome: "Alexandre Dias", msg: "Alexandre Dias, que nunca faltem motivos para sorrir, saúde em abundância e um fechamento de ano com chave de ouro.", sig: "Alexandre significa 'protetor da humanidade'; Dias é patronímico tradicional." },
-  { nome: "Alexandre Ferreira", msg: "Alexandre Ferreira, com 02 cotas na disputa, que a energia das festas multiplique suas bênçãos e traga ótimas notícias.", sig: "Alexandre significa 'defensor dos homens'; Ferreira remete à força do ferro." },
-  { nome: "Ana Cristina", msg: "Ana Cristina, que o espírito natalino renove suas forças e encha seu lar de harmonia e esperança.", sig: "Combinação de Ana ('cheia de graça') com Cristina ('consagrada a Cristo')." },
-  { nome: "Ana Paula", msg: "Ana Paula, desejo um Natal acolhedor e um 2027 próspero, leve e cheio de realizações.", sig: "União de Ana ('graciosa') com Paula ('pequena', 'humilde' no latim)." },
-  { nome: "André", msg: "André, que sua coragem siga guiando bons projetos e que a virada traga prosperidade em dobro.", sig: "Do grego Andreas, significa 'viril', 'forte' e 'corajoso'." },
-  { nome: "Andrea", msg: "Andrea, que cada brinde deste fim de ano celebre amizades verdadeiras, saúde e novos começos.", sig: "Forma relacionada a André, associada a firmeza, coragem e vitalidade." },
-  { nome: "Bellini", msg: "Bellini, que a harmonia tome conta da sua família e que o nosso bolão tenha uma noite mágica no Concurso 3100.", sig: "De origem italiana, ligado a 'belo', 'gracioso' ou 'amável'." },
-  { nome: "Bernardo", msg: "Bernardo, que a força e a alegria acompanhem seus passos neste Natal e em cada dia do próximo ano.", sig: "De origem germânica, significa 'forte como um urso' ou 'corajoso'." },
   { nome: "Beto", msg: "Roberto, que a luz das velas traga paz ao seu coração e que suas cotas brilhem muito na Mega da Virada.", sig: "Do germânico <em>Hrodebert</em>, significa 'aquele que brilha na glória' ou 'famoso e ilustre'." },
-  { nome: "Claudio", msg: "Claudio, desejo um Natal tranquilo, mesa farta de afeto e um 2027 de estabilidade e vitórias.", sig: "Do latim Claudius, ligado a firmeza, constância e tradição." },
-  { nome: "Clenilda", msg: "Clenilda, que a esperança deste tempo ilumine seus planos e traga muita saúde para a sua caminhada.", sig: "Nome popular brasileiro que evoca força, clareza e luz." },
-  { nome: "Daniele", msg: "Daniele, que a justiça, a paz e a alegria caminhem ao seu lado neste Natal e por todo o ano novo.", sig: "Do hebraico, significa 'Deus é o meu juiz' ou 'confiança divina'." },
-  { nome: "Debora", msg: "Debora, que o seu empenho de todo o ano seja recompensado com momentos doces, saúde e sorte.", sig: "Do hebraico Deborah, significa 'abelha', símbolo de trabalho e doçura." },
-  { nome: "Edivaldo", msg: "Edivaldo, que a proteção e a prosperidade estejam presentes em cada detalhe das suas festas.", sig: "De origem germânica, remete a 'guardião próspero'." },
+  { nome: "André", msg: "André, que sua coragem siga guiando bons projetos e que a virada traga prosperidade em dobro.", sig: "Do grego Andreas, significa 'viril', 'forte' e 'corajoso'." },
   { nome: "Elias", msg: "Elias, que a fé renovada deste Natal traga clareza, descanso e boas colheitas em 2027.", sig: "Do hebraico Eliyahu, significa 'o Senhor é o meu Deus'." },
-  { nome: "Emerson", msg: "Emerson, obrigado pela parceria no bolão! Que o Ano Novo venha repleto de saúde e conquistas.", sig: "De origem inglesa, significa 'filho de Emery', ligado a liderança." },
   { nome: "Fabio", msg: "Fabio, que suas 02 cotas sejam um convite a sonhar alto e que o Natal traga paz verdadeira.", sig: "Do latim Fabius, associado a prosperidade e colheita." },
   { nome: "Franz", msg: "Franz, desejo um fim de ano vibrante, boas companhias e muita sorte no sorteio da Virada.", sig: "Variante germânica de Francisco, significa 'livre' e 'franco'." },
-  { nome: "Ge + Jorje", msg: "Maria G (Ge): que o amor, a paz e a luz deste Natal abracem a sua casa e tragam um 2027 cheio de bênçãos. Jorge: que o novo ano multiplique alegrias, saúde e conquistas para você e sua família.", sig: "Maria G (do hebraico Miriam, ligada a 'senhora soberana' ou 'estrela do mar') | Jorge (do grego Geórgios, significa 'agricultor' ou 'aquele que trabalha a terra')." },
-  { nome: "Graziela", msg: "Graziela, que a delicadeza e a gratidão marquem suas celebrações e abram um ciclo de bênçãos.", sig: "Do latim, significa 'cheia de graça' e 'encantadora'." },
-  { nome: "Itapuan", msg: "Itapuan, que sua base siga firme como pedra e seu espírito leve como a brisa das festas.", sig: "Do tupi, remete a 'pedra redonda' ou 'pedra que canta'." },
-  { nome: "Ivonete", msg: "Ivonete, que o aconchego familiar ilumine sua noite de Natal e traga serenidade para o novo ciclo.", sig: "Derivado de Ivo, associado a proteção e nobreza." },
-  { nome: "João Paulo", msg: "João Paulo, que a graça e a sabedoria acompanhem suas escolhas neste Natal e em 2027.", sig: "Combinação de João ('Deus é gracioso') com Paulo ('pequeno', 'notável')." },
-  { nome: "Jpl", msg: "Jeferson, que a paz reine no seu lar e que as suas 02 cotas tragam emoção até a última dezena.", sig: "De origem germânica/inglesa, significa 'paz de Deus' ou 'filho de Jeffrey'." },
   { nome: "Julio", msg: "Julio, valeu pela organização e pela força no grupo! Que o Natal traga descanso e muita sorte.", sig: "Do latim Julius, ligado a juventude, vigor e constância." },
-  { nome: "Laura Cris", msg: "Laura Cris, que o novo ano coroe seus sonhos com vitórias, saúde e encontros inesquecíveis.", sig: "Laura significa 'loureiro' (vitória); Cris remete a Cristina ('consagrada')." },
-  { nome: "Leandro", msg: "Leandro, que a valentia e o bom humor sigam com você neste Natal e em cada desafio de 2027.", sig: "Do grego Leandros, significa 'homem-leão'." },
-  { nome: "Leonardo", msg: "Leonardo, desejo um Natal de luz, união e muitas conquistas para você e sua família.", sig: "De origem germânica, significa 'forte como um leão'." },
   { nome: "Luana", msg: "Luana, que a serenidade das noites de dezembro ilumine seus dias e traga ótimas surpresas.", sig: "Evoca luz, graça e harmonia." },
   { nome: "Maisa", msg: "Maisa, que o carinho de quem você ama aqueça este Natal e abra um ano cheio de saúde.", sig: "Variante carinhosa ligada a Maria e Isa, associada a luz e afeto." },
-  { nome: "Marconi", msg: "Marconi, que a energia das festas impulsione bons caminhos e muita prosperidade.", sig: "Derivado de Marco, ligado a força e iniciativa." },
-  { nome: "Marcos", msg: "Marcos, que o novo ano traga vitórias merecidas, paz no coração e muita sorte no bolão.", sig: "Do latim Marcus, simboliza energia, coragem e ação." },
-  { nome: "Marcos Rey", msg: "Marcos Rey, que a celebração seja à altura da sua história e que 2027 traga grandes alegrias.", sig: "Marcos remete a vigor; Rey evoca realeza e liderança." },
-  { nome: "Maria Eugênia", msg: "Maria Eugênia, que a ternura deste tempo abrace sua família e traga um 2027 abençoado.", sig: "Maria significa 'senhora soberana'; Eugênia significa 'de boa origem'." },
-  { nome: "Maristela", msg: "Maristela, que sua estrela siga guiando bons passos e que suas 02 cotas tragam muita alegria.", sig: "União de Maria com Stella ('estrela' no latim), luz que guia." },
-  { nome: "Messias", msg: "Messias, que a esperança renovada do presépio fortaleça sua casa neste Natal e no Ano Novo.", sig: "Do hebraico Mashiach, significa 'ungido' ou 'enviado'." },
-  { nome: "Mirtes", msg: "Mirtes, desejo paz profunda, saúde e dias leves para encerrar o ano com gratidão.", sig: "Do grego, ligado à murta, símbolo de paz e celebração." },
-  { nome: "Osvaldo", msg: "Osvaldo, que a proteção e a prosperidade estejam sempre presentes no seu caminho.", sig: "De origem germânica, significa 'poder de Deus'." },
   { nome: "Paula", msg: "Paula, que o Natal seja doce, tranquilo e cheio de motivos para celebrar.", sig: "Do latim Paula, significa 'pequena', 'singela' e sensível." },
-  { nome: "Rafaela", msg: "Rafaela, que o Natal traga muita magia, brinquedos, risos e um 2027 cheio de descobertas!", sig: "Do hebraico Refa'el, significa 'Deus curou' ou 'mensageira da paz'." },
+  { nome: "Tania", msg: "Tania, que a magia do Natal renove seus sonhos e ilumine cada novo começo.", sig: "De origem eslava/latina, associada a inspiração e nobreza." },
+  { nome: "Abílio", msg: "Abílio, que o Natal traga serenidade para o seu caminho e que o Concurso 3100 coroe sua confiança com uma virada inesquecível.", sig: "De origem latina, significa 'hábil', 'capaz' ou 'que sabe fazer'." },
+  { nome: "Alaide", msg: "Alaide, que a paz desta noite abrace a sua casa e que o Ano Novo abra portas de prosperidade e boas surpresas.", sig: "Variante de Adelaide, de origem germânica, significa 'de nobre linhagem'." },
+  { nome: "Andrea", msg: "Andrea, que cada brinde deste fim de ano celebre amizades verdadeiras, saúde e novos começos.", sig: "Forma relacionada a André, associada a firmeza, coragem e vitalidade." },
+  { nome: "Debora", msg: "Debora, que o seu empenho de todo o ano seja recompensado com momentos doces, saúde e sorte.", sig: "Do hebraico Deborah, significa 'abelha', símbolo de trabalho e doçura." },
+  { nome: "Marcos", msg: "Marcos, que o novo ano traga vitórias merecidas, paz no coração e muita sorte no bolão.", sig: "Do latim Marcus, simboliza energia, coragem e ação." },
+  { nome: "Mirtes", msg: "Mirtes, desejo paz profunda, saúde e dias leves para encerrar o ano com gratidão.", sig: "Do grego, ligado à murta, símbolo de paz e celebração." },
   { nome: "Renata", msg: "Renata, que este fim de ano seja um belo recomeço, com saúde, paz e sonhos realizados.", sig: "Do latim Renatus, significa 'renascida' e 'renovada'." },
-  { nome: "Ricardo", msg: "Ricardo, que a força e a generosidade sejam retribuídas com um Ano Novo próspero.", sig: "De origem germânica, significa 'rei forte' e 'protetor'." },
-  { nome: "Rodrigo Guerra", msg: "Rodrigo Guerra, que a garra de sempre se transforme em conquistas e sorte na Virada.", sig: "Rodrigo significa 'governante famoso'; Guerra reforça superação." },
-  { nome: "Rodrigo Oliveira", msg: "Rodrigo Oliveira, que a paz e a fartura acompanhem sua mesa neste Natal e em 2027.", sig: "Rodrigo significa 'líder famoso'; Oliveira simboliza paz e prosperidade." },
-  { nome: "Rodrigo Souza", msg: "Rodrigo Souza, obrigado por fazer parte do bolão! Que o novo ano seja de muita união.", sig: "Rodrigo significa 'forte e famoso'; Souza remete a raízes e família." },
-  { nome: "Rosania", msg: "Rosania, que suas festas floresçam em afeto, saúde e boas notícias.", sig: "Variante poética ligada a Rosa, símbolo de delicadeza." },
   { nome: "Roseli", msg: "Roseli, que a luz deste Natal traga serenidade e um 2027 cheio de luz.", sig: "Combinação ligada a Rosa e Eli/Lis, evocando beleza e ternura." },
   { nome: "Sandra", msg: "Sandra, desejo um Natal acolhedor e muita sorte para o nosso grupo no Concurso 3100.", sig: "Forma curta de Alessandra, significa 'protetora' ou 'defensora'." },
   { nome: "Sérgio", msg: "Sérgio, com 02 cotas na disputa, que a virada traga saúde, paz e grandes comemorações.", sig: "Do latim Sergius, associado a 'guardião' e 'servidor leal'." },
-  { nome: "Tania", msg: "Tania, que a magia do Natal renove seus sonhos e ilumine cada novo começo.", sig: "De origem eslava/latina, associada a inspiração e nobreza." },
   { nome: "Thayde", msg: "Ataide, que a gratidão por reunir tanta gente boa volte em dobro em saúde, paz e sorte!", sig: "De origem germânica, remete a 'nobreza', 'firmeza' e 'proteção'." },
+  { nome: "Xandão", msg: "Alexandre Pereira, que a alegria do Natal seja contagiante e que a sorte dê as caras na Virada!", sig: "Alexandre vem do grego e significa 'defensor da humanidade'; Pereira remete à árvore da pera e à tradição familiar." },
+  { nome: "Adriana", msg: "Adriana, desejo dias luminosos, saúde plena e muitas alegrias compartilhadas — e que a sorte abrace suas cotas na Virada.", sig: "Do latim Hadrianus, remete a quem vem de Ádria ou à imensidão do mar." },
+  { nome: "Bellini", msg: "Bellini, que a harmonia tome conta da sua família e que o nosso bolão tenha uma noite mágica no Concurso 3100.", sig: "De origem italiana, ligado a 'belo', 'gracioso' ou 'amável'." },
+  { nome: "Claudio", msg: "Claudio, desejo um Natal tranquilo, mesa farta de afeto e um 2027 de estabilidade e vitórias.", sig: "Do latim Claudius, ligado a firmeza, constância e tradição." },
+  { nome: "Daniele", msg: "Daniele, que a justiça, a paz e a alegria caminhem ao seu lado neste Natal e por todo o ano novo.", sig: "Do hebraico, significa 'Deus é o meu juiz' ou 'confiança divina'." },
+  { nome: "Emerson", msg: "Emerson, obrigado pela parceria no bolão! Que o Ano Novo venha repleto de saúde e conquistas.", sig: "De origem inglesa, significa 'filho de Emery', ligado a liderança." },
+  { nome: "Itapuan", msg: "Itapuan, que sua base siga firme como pedra e seu espírito leve como a brisa das festas.", sig: "Do tupi, remete a 'pedra redonda' ou 'pedra que canta'." },
+  { nome: "Ivonete", msg: "Ivonete, que o aconchego familiar ilumine sua noite de Natal e traga serenidade para o novo ciclo.", sig: "Derivado de Ivo, associado a proteção e nobreza." },
+  { nome: "Leandro", msg: "Leandro, que a valentia e o bom humor sigam com você neste Natal e em cada desafio de 2027.", sig: "Do grego Leandros, significa 'homem-leão'." },
+  { nome: "Marconi", msg: "Marconi, que a energia das festas impulsione bons caminhos e muita prosperidade.", sig: "Derivado de Marco, ligado a força e iniciativa." },
+  { nome: "Messias", msg: "Messias, que a esperança renovada do presépio fortaleça sua casa neste Natal e no Ano Novo.", sig: "Do hebraico Mashiach, significa 'ungido' ou 'enviado'." },
+  { nome: "Osvaldo", msg: "Osvaldo, que a proteção e a prosperidade estejam sempre presentes no seu caminho.", sig: "De origem germânica, significa 'poder de Deus'." },
+  { nome: "Rafaela", msg: "Rafaela, que o Natal traga muita magia, brinquedos, risos e um 2027 cheio de descobertas!", sig: "Do hebraico Refa'el, significa 'Deus curou' ou 'mensageira da paz'." },
+  { nome: "Ricardo", msg: "Ricardo, que a força e a generosidade sejam retribuídas com um Ano Novo próspero.", sig: "De origem germânica, significa 'rei forte' e 'protetor'." },
+  { nome: "Rosania", msg: "Rosania, que suas festas floresçam em afeto, saúde e boas notícias.", sig: "Variante poética ligada a Rosa, símbolo de delicadeza." },
   { nome: "Thereza", msg: "Thereza, que a colheita deste ano seja farta em amor, saúde e tranquilidade.", sig: "Variante de Teresa, associada a cuidado e acolhimento." },
-  { nome: "Valdirene", msg: "Valdirene, que a serenidade e a proteção acompanhem sua família neste Natal.", sig: "Nome composto que une força, proteção e luz." },
   { nome: "Vitória", msg: "Vitória, que o novo ano seja marcado por conquistas, amor e momentos inesquecíveis.", sig: "Do latim Victoria, significa 'triunfo' e 'vitória'." },
-  { nome: "Xandão", msg: "Alexandre Pereira, que a alegria do Natal seja contagiante e que a sorte dê as caras na Virada!", sig: "Alexandre vem do grego e significa 'defensor da humanidade'; Pereira remete à árvore da pera e à tradição familiar." }
+  { nome: "Bernardo", msg: "Bernardo, que a força e a alegria acompanhem seus passos neste Natal e em cada dia do próximo ano.", sig: "De origem germânica, significa 'forte como um urso' ou 'corajoso'." },
+  { nome: "Clenilda", msg: "Clenilda, que a esperança deste tempo ilumine seus planos e traga muita saúde para a sua caminhada.", sig: "Nome popular brasileiro que evoca força, clareza e luz." },
+  { nome: "Edivaldo", msg: "Edivaldo, que a proteção e a prosperidade estejam presentes em cada detalhe das suas festas.", sig: "De origem germânica, remete a 'guardião próspero'." },
+  { nome: "Graziela", msg: "Graziela, que a delicadeza e a gratidão marquem suas celebrações e abram um ciclo de bênçãos.", sig: "Do latim, significa 'cheia de graça' e 'encantadora'." },
+  { nome: "Leonardo", msg: "Leonardo, desejo um Natal de luz, união e muitas conquistas para você e sua família.", sig: "De origem germânica, significa 'forte como um leão'." },
+  { nome: "Ana Paula", msg: "Ana Paula, desejo um Natal acolhedor e um 2027 próspero, leve e cheio de realizações.", sig: "União de Ana ('graciosa') com Paula ('pequena', 'humilde' no latim)." },
+  { nome: "Maristela", msg: "Maristela, que sua estrela siga guiando bons passos e que suas 02 cotas tragam muita alegria.", sig: "União de Maria com Stella ('estrela' no latim), luz que guia." },
+  { nome: "Valdirene", msg: "Valdirene, que a serenidade e a proteção acompanhem sua família neste Natal.", sig: "Nome composto que une força, proteção e luz." },
+  { nome: "Ge + Jorje", msg: "Maria G (Ge): que o amor, a paz e a luz deste Natal abracem a sua casa e tragam um 2027 cheio de bênçãos. Jorge: que o novo ano multiplique alegrias, saúde e conquistas para você e sua família.", sig: "Maria G (do hebraico Miriam, ligada a 'senhora soberana' ou 'estrela do mar') | Jorge (do grego Geórgios, significa 'agricultor' ou 'aquele que trabalha a terra')." },
+  { nome: "João Paulo", msg: "João Paulo, que a graça e a sabedoria acompanhem suas escolhas neste Natal e em 2027.", sig: "Combinação de João ('Deus é gracioso') com Paulo ('pequeno', 'notável')." },
+  { nome: "Laura Cris", msg: "Laura Cris, que o novo ano coroe seus sonhos com vitórias, saúde e encontros inesquecíveis.", sig: "Laura significa 'loureiro' (vitória); Cris remete a Cristina ('consagrada')." },
+  { nome: "Marcos Rey", msg: "Marcos Rey, que a celebração seja à altura da sua história e que 2027 traga grandes alegrias.", sig: "Marcos remete a vigor; Rey evoca realeza e liderança." },
+  { nome: "Ana Cristina", msg: "Ana Cristina, que o espírito natalino renove suas forças e encha seu lar de harmonia e esperança.", sig: "Combinação de Ana ('cheia de graça') com Cristina ('consagrada a Cristo')." },
+  { nome: "Maria Eugênia", msg: "Maria Eugênia, que a ternura deste tempo abrace sua família e traga um 2027 abençoado.", sig: "Maria significa 'senhora soberana'; Eugênia significa 'de boa origem'." },
+  { nome: "Rodrigo Souza", msg: "Rodrigo Souza, obrigado por fazer parte do bolão! Que o novo ano seja de muita união.", sig: "Rodrigo significa 'forte e famoso'; Souza remete a raízes e família." },
+  { nome: "Alexandre Dias", msg: "Alexandre Dias, que nunca faltem motivos para sorrir, saúde em abundância e um fechamento de ano com chave de ouro.", sig: "Alexandre significa 'protetor da humanidade'; Dias é patronímico tradicional." },
+  { nome: "Rodrigo Guerra", msg: "Rodrigo Guerra, que a garra de sempre se transforme em conquistas e sorte na Virada.", sig: "Rodrigo significa 'governante famoso'; Guerra reforça superação." },
+  { nome: "Rodrigo Oliveira", msg: "Rodrigo Oliveira, que a paz e a fartura acompanhem sua mesa neste Natal e em 2027.", sig: "Rodrigo significa 'líder famoso'; Oliveira simboliza paz e prosperidade." },
+  { nome: "Alexandre Ferreira", msg: "Alexandre Ferreira, com 02 cotas na disputa, que a energia das festas multiplique suas bênçãos e traga ótimas notícias.", sig: "Alexandre significa 'defensor dos homens'; Ferreira remete à força do ferro." }
 ];
 
 let rodapeAudioCtx = null;
@@ -659,7 +704,8 @@ window.fecharArvoreRodape = function() {
 
 function renderizarArvoreRodape() {
   const container = document.getElementById("arvoreRodapeContainer");
-  if (!container || container.dataset.rendered === "1") return;
+  if (!container) return;
+  container.innerHTML = "";
   container.dataset.rendered = "1";
 
   const star = document.createElement("div");
@@ -668,25 +714,70 @@ function renderizarArvoreRodape() {
   container.appendChild(star);
 
   const palette = ["#c62828", "#2e7d32", "#d84315", "#1565c0", "#ad1457", "#6a1b9a"];
+  // Ordena estritamente do menor para o maior nome
+  const lista = mensagensIndividuaisRodape.slice().sort(function(a, b) {
+    return (a.nome.length - b.nome.length) || a.nome.localeCompare(b.nome, "pt-BR");
+  });
+
+  // Regra solicitada:
+  // - 1ª linha: 1 nome (menor)
+  // - 2ª linha: 2 nomes
+  // - 3ª linha: 3 nomes
+  // - linhas seguintes: TODAS com 4 nomes
+  // - última linha: o maior nome sozinho abaixo de todos
+  const rows = [];
+  const ultimo = lista.length > 1 ? lista[lista.length - 1] : null;
+  const corpo = ultimo ? lista.slice(0, -1) : lista.slice();
+
   let idx = 0;
-  let rowSize = 1;
-  while (idx < mensagensIndividuaisRodape.length) {
+  const topoSizes = [1, 2, 3];
+  for (let t = 0; t < topoSizes.length && idx < corpo.length; t++) {
+    const qtd = Math.min(topoSizes[t], corpo.length - idx);
+    rows.push(corpo.slice(idx, idx + qtd));
+    idx += qtd;
+  }
+
+  while (idx < corpo.length) {
+    const qtd = Math.min(4, corpo.length - idx);
+    rows.push(corpo.slice(idx, idx + qtd));
+    idx += qtd;
+  }
+
+  if (ultimo) {
+    rows.push([ultimo]);
+  }
+
+  let globalIdx = 0;
+  rows.forEach((slice, rowIndex) => {
     const row = document.createElement("div");
     row.className = "tree-row";
-    const slice = mensagensIndividuaisRodape.slice(idx, idx + rowSize);
     slice.forEach((item) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "ornament-btn";
-      btn.style.background = palette[(idx + item.nome.length) % palette.length];
-      btn.textContent = (item.nome === "Rafaela" ? "🧸 " : "🎄 ") + item.nome;
+      btn.style.background = palette[(globalIdx + item.nome.length) % palette.length];
+      const isMob = window.innerWidth <= 560;
+      if (isMob) {
+        if (slice.length === 4) {
+          const totalChars = slice.reduce((acc, x) => acc + x.nome.length, 0);
+          btn.style.fontSize = totalChars > 46 ? "7.6px" : (totalChars > 38 ? "8.2px" : "8.8px");
+          btn.style.padding = "3px 3.5px";
+        } else {
+          btn.style.fontSize = "9.5px";
+          btn.style.padding = "4px 6px";
+        }
+      } else {
+        btn.style.fontSize = "12px";
+        btn.style.padding = "5px 10px";
+      }
+      const icon = (item.nome === "Rafaela" ? "🧸" : "🎄");
+      btn.textContent = (window.innerWidth <= 560 && slice.length === 4 ? icon : icon + " ") + item.nome;
       btn.onclick = (e) => selecionarParticipanteRodape(item, e.currentTarget);
       row.appendChild(btn);
-      idx++;
+      globalIdx++;
     });
     container.appendChild(row);
-    rowSize = Math.min(rowSize + 1, 8);
-  }
+  });
 
   const trunk = document.createElement("div");
   trunk.className = "tree-trunk";
@@ -747,7 +838,9 @@ window.selecionarParticipanteRodape = function(item, triggerEl) {
     const wrapRect = wrap.getBoundingClientRect();
     const btnRect = triggerEl.getBoundingClientRect();
     const centerX = (btnRect.left - wrapRect.left) + (btnRect.width / 2);
-    const cardWidth = Math.min(wrap.clientWidth * 0.92, 440);
+    const isMobile = window.innerWidth <= 560;
+    const cardWidth = isMobile ? Math.min(wrap.clientWidth - 16, 360) : Math.min(wrap.clientWidth * 0.92, 440);
+    card.style.width = cardWidth + "px";
     const clampedX = Math.max(cardWidth / 2 + 8, Math.min(wrap.clientWidth - cardWidth / 2 - 8, centerX));
     card.style.left = clampedX + "px";
     card.style.right = "auto";
